@@ -1,8 +1,215 @@
 {
- "updated": "2026-11-23",
+ "updated": "2026-11-30",
  "max_par_sujet": 10,
  "source": "Google Sheet « Veille technologique »",
  "articles": [
+  {
+   "id": "cyber-e0f29108cd",
+   "topic": "cyber",
+   "date": "2026-11-25",
+   "time": "08:40",
+   "source": "ZATAZ",
+   "lang": "fr",
+   "title": "CHU de Bordeaux et SIG Sauer ciblés par ScarlettGroup",
+   "url": "https://www.zataz.com/chu-de-bordeaux-et-sig-sauer-cibles-par-scarlettgroup/",
+   "note": 4,
+   "summary": {
+    "fr": "Le CHU de Bordeaux a confirmé le 24 novembre une intrusion après l'usage frauduleux de deux comptes de messagerie. Le groupe ScarlettGroup revendique des données médicales et financières avec un compte à rebours de divulgation. SIG Sauer et un hôpital de Toronto figurent aussi parmi ses victimes revendiquées.",
+    "en": "Bordeaux University Hospital confirmed on November 24 an intrusion following the fraudulent use of two email accounts. The ScarlettGroup gang claims to hold medical and financial data, with a countdown to disclosure. SIG Sauer and a Toronto hospital are also among its claimed victims.",
+    "ja": "ボルドー大学病院は11月24日、2つのメールアカウントの不正利用による侵入を認めた。ScarlettGroupは医療・財務データを入手したと主張し、公開までのカウントダウンを示している。SIG Sauerとトロントの病院も同グループが主張する被害者に含まれる。",
+    "zh": "波尔多大学医院于 11 月 24 日确认，两个邮箱账户遭冒用后发生了入侵。ScarlettGroup 团伙声称获取了医疗和财务数据，并设置了公开倒计时。SIG Sauer 和多伦多的一家医院也在其声称的受害者之列。"
+   },
+   "reason": {
+    "fr": "Incident récent dans un hôpital français, vecteur d'intrusion identifié (messagerie)",
+    "en": "Recent incident at a French hospital, with the intrusion vector identified (email)",
+    "ja": "フランスの病院で最近起きたインシデントで、侵入経路（メール）が特定されている",
+    "zh": "法国医院近期发生的事件，入侵途径（电子邮件）已查明"
+   }
+  },
+  {
+   "id": "dev-6d4ff3e6a5",
+   "topic": "dev",
+   "date": "2026-11-25",
+   "time": "05:00",
+   "source": "apalrd.net",
+   "lang": "fr",
+   "title": "Setting up Nextcloud with FreeIPA for my Linux-Based Enterprise",
+   "url": "https://www.apalrd.net/posts/2026/ent_nextcloud/",
+   "note": 5,
+   "summary": {
+    "fr": "Installation de Nextcloud 35 sur Debian 13 (Nginx, PHP-FPM, PostgreSQL, Valkey), puis intégration à un annuaire FreeIPA via LDAP avec un compte système dédié. L'objectif est la connexion automatique des utilisateurs par Kerberos dans une infrastructure d'entreprise 100 % Linux.",
+    "en": "Installing Nextcloud 35 on Debian 13 (Nginx, PHP-FPM, PostgreSQL, Valkey), then integrating it with a FreeIPA directory via LDAP using a dedicated system account. The goal is automatic user sign-in through Kerberos in a 100% Linux enterprise infrastructure.",
+    "ja": "Debian 13にNextcloud 35（Nginx、PHP-FPM、PostgreSQL、Valkey）をインストールし、専用のシステムアカウントを使ってLDAP経由でFreeIPAディレクトリと連携する。目標は、100% Linuxの企業インフラでKerberosによるユーザーの自動ログインを実現すること。",
+    "zh": "在 Debian 13 上安装 Nextcloud 35（Nginx、PHP-FPM、PostgreSQL、Valkey），然后使用专用系统账户通过 LDAP 与 FreeIPA 目录集成。目标是在 100% Linux 的企业基础设施中通过 Kerberos 实现用户自动登录。"
+   },
+   "reason": {
+    "fr": "Tutoriel technique complet, directement applicable en SISR (LDAP, Kerberos, SSO)",
+    "en": "Complete technical tutorial, directly applicable to SISR (LDAP, Kerberos, SSO)",
+    "ja": "SISRにそのまま応用できる完全な技術チュートリアル（LDAP、Kerberos、SSO）",
+    "zh": "完整的技术教程，可直接用于 SISR（LDAP、Kerberos、SSO）"
+   }
+  },
+  {
+   "id": "ia-d8d6777ecf",
+   "topic": "ia",
+   "date": "2026-11-25",
+   "time": "01:00",
+   "source": "Hugging Face",
+   "lang": "fr",
+   "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
+   "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+   "note": 5,
+   "summary": {
+    "fr": "Hugging Face a confié à un agent de code l'optimisation du service d'Inkling 2 Mini (MoE bouclé, ~26B paramètres) sur un seul GPU RTX PRO 6000. En 46 essais avec vLLM et décodage spéculatif, le débit mono-utilisateur passe de 136 à 190 tok/s (+40 %), sans changer les sorties.",
+    "en": "Hugging Face had a coding agent optimize the serving of Inkling 2 Mini (looped MoE, ~26B parameters) on a single RTX PRO 6000 GPU. Over 46 attempts with vLLM and speculative decoding, single-user throughput rose from 136 to 190 tok/s (+40%), without changing the outputs.",
+    "ja": "Hugging Faceは、1枚のRTX PRO 6000 GPU上でのInkling 2 Mini（ループ型MoE、約260億パラメータ）の推論提供の最適化をコーディングエージェントに任せた。vLLMと投機的デコーディングを用いた46回の試行で、出力を変えずにシングルユーザーのスループットが136から190 tok/s（+40%）に向上した。",
+    "zh": "Hugging Face 让一个编程智能体在单块 RTX PRO 6000 GPU 上优化 Inkling 2 Mini（循环 MoE，约 260 亿参数）的推理服务。经过 46 次尝试，借助 vLLM 和推测解码，单用户吞吐量从 136 提升到 190 tok/s（+40%），且输出不变。"
+   },
+   "reason": {
+    "fr": "Retour d'expérience avancé et chiffré sur l'optimisation d'inférence par un agent",
+    "en": "Advanced, quantified write-up on inference optimization carried out by an agent",
+    "ja": "エージェントによる推論最適化について、数値を伴う高度な事例報告",
+    "zh": "关于由智能体完成推理优化的高水平、有数据支撑的经验分享"
+   }
+  },
+  {
+   "id": "dev-a57ef6829b",
+   "topic": "dev",
+   "date": "2026-11-25",
+   "time": "00:00",
+   "source": "Docker",
+   "lang": "fr",
+   "title": "Prove your AI agent guardrails work",
+   "url": "https://www.docker.com/blog/prove-your-ai-agent-guardrails-work/",
+   "note": 3,
+   "summary": {
+    "fr": "Un agent de code avec des droits larges peut atteindre le dossier personnel, les identifiants ou des services non prévus. L'article montre comment restreindre réseau, système de fichiers, identifiants et accès MCP avec Docker AI Governance, puis vérifier que ces garde-fous tiennent.",
+    "en": "A coding agent with broad permissions can reach the home directory, credentials or unintended services. The article shows how to restrict network, file system, credentials and MCP access with Docker AI Governance, then check that these guardrails hold.",
+    "ja": "広い権限を持つコーディングエージェントは、ホームディレクトリや認証情報、想定外のサービスにアクセスできてしまう。記事では、Docker AI Governanceでネットワーク、ファイルシステム、認証情報、MCPへのアクセスを制限し、そのガードレールが機能するかを確認する方法を示す。",
+    "zh": "拥有宽泛权限的编程智能体可能访问主目录、凭据或非预期的服务。文章展示了如何使用 Docker AI Governance 限制网络、文件系统、凭据和 MCP 访问，并验证这些防护措施确实有效。"
+   },
+   "reason": {
+    "fr": "Démarche pratique de test des restrictions d'un agent, malgré un angle produit",
+    "en": "Practical approach to testing an agent's restrictions, despite a product angle",
+    "ja": "製品寄りの視点はあるが、エージェントの制限をテストする実践的な手法",
+    "zh": "虽带有产品推广色彩，但提供了测试智能体限制的实用方法"
+   }
+  },
+  {
+   "id": "dev-9e640d54cb",
+   "topic": "dev",
+   "date": "2026-11-25",
+   "time": "00:00",
+   "source": "Anthropic",
+   "lang": "fr",
+   "title": "Migrating our Messages API to Rust",
+   "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+   "note": 5,
+   "summary": {
+    "fr": "Anthropic a migré son API Messages de Python vers Rust pour réduire le CPU par requête, le trafic ayant été multiplié par ~1 800. Claude a écrit le cœur en une semaine ; la difficulté était de vérifier la parité, résolue en utilisant le trafic de production comme vérificateur.",
+    "en": "Anthropic migrated its Messages API from Python to Rust to reduce CPU per request, as traffic had grown roughly 1,800-fold. Claude wrote the core in a week; the hard part was verifying parity, solved by using production traffic as the verifier.",
+    "ja": "Anthropicは、トラフィックが約1,800倍に増えたことを受け、リクエストあたりのCPUを減らすためMessages APIをPythonからRustへ移行した。中核部分はClaudeが1週間で書いた。難しかったのは同等性の検証で、本番トラフィックを検証器として使うことで解決した。",
+    "zh": "由于流量增长了约 1,800 倍，Anthropic 将其 Messages API 从 Python 迁移到 Rust，以降低每个请求的 CPU 消耗。Claude 在一周内写完了核心部分；难点在于验证行为一致性，最终通过把生产流量用作验证器得以解决。"
+   },
+   "reason": {
+    "fr": "Retour d'expérience de migration d'une API de production à très grande échelle",
+    "en": "Write-up of migrating a production API at very large scale",
+    "ja": "超大規模な本番APIの移行に関する事例報告",
+    "zh": "超大规模生产 API 迁移的经验分享"
+   }
+  },
+  {
+   "id": "ia-18e10cef1d",
+   "topic": "ia",
+   "date": "2026-11-24",
+   "time": "20:30",
+   "source": "Google DeepMind",
+   "lang": "fr",
+   "title": "Humanity's First Exam and a Kaggle hackathon to test LLM reliability",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
+   "note": 3,
+   "summary": {
+    "fr": "DeepMind lance HFE, un benchmark de 544 questions simples (texte et image) qui mesure si un modèle répond juste à chaque fois, variantes comprises. Un concours Kaggle ouvert jusqu'au 15 décembre invite à soumettre des questions que les modèles ratent encore.",
+    "en": "DeepMind launches HFE, a benchmark of 544 simple questions (text and image) that measures whether a model answers correctly every time, variants included. A Kaggle competition open until December 15 invites people to submit questions that models still get wrong.",
+    "ja": "DeepMindがHFEを公開。544問の簡単な質問（テキストと画像）からなるベンチマークで、バリエーションを含めてモデルが毎回正しく答えるかを測る。12月15日まで開催のKaggleコンペでは、モデルがまだ間違える質問の投稿を募っている。",
+    "zh": "DeepMind 推出 HFE，这是一个包含 544 道简单问题（文本和图像）的基准，衡量模型能否每次都答对，包括各种变体。一场持续到 12 月 15 日的 Kaggle 竞赛邀请大家提交模型仍会答错的问题。"
+   },
+   "reason": {
+    "fr": "Nouveau benchmark axé fiabilité plutôt que performance maximale",
+    "en": "New benchmark focused on reliability rather than peak performance",
+    "ja": "最高性能ではなく信頼性に焦点を当てた新しいベンチマーク",
+    "zh": "侧重可靠性而非最高性能的新基准"
+   }
+  },
+  {
+   "id": "ia-efc98a45d9",
+   "topic": "ia",
+   "date": "2026-11-24",
+   "time": "00:40",
+   "source": "Simon Willison",
+   "lang": "fr",
+   "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+   "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
+   "note": 4,
+   "summary": {
+    "fr": "Z.ai publie GLM-5.4, son premier modèle à « transformer bouclé » : un groupe de couches partagées est exécuté plusieurs fois pour approfondir le réseau sans ajouter de paramètres. Simon Willison l'a testé via l'API compatible OpenAI ; les poids ne sont pas encore ouverts.",
+    "en": "Z.ai releases GLM-5.4, its first \"looped transformer\" model: a group of shared layers is run several times to deepen the network without adding parameters. Simon Willison tested it via the OpenAI-compatible API; the weights are not open yet.",
+    "ja": "Z.aiが初の「ループ型Transformer」モデルGLM-5.4を公開。共有された層のグループを複数回実行し、パラメータを増やさずにネットワークを深くする。Simon WillisonはOpenAI互換APIで試した。重みはまだ公開されていない。",
+    "zh": "Z.ai 发布 GLM-5.4，这是其首个“循环 Transformer”模型：一组共享层被多次执行，在不增加参数的情况下加深网络。Simon Willison 通过兼容 OpenAI 的 API 进行了测试；权重尚未开放。"
+   },
+   "reason": {
+    "fr": "Nouveau modèle et nouvelle architecture (loop transformer), testé concrètement",
+    "en": "New model and new architecture (loop transformer), tested hands-on",
+    "ja": "新しいモデルと新しいアーキテクチャ（ループ型Transformer）を実際に試している",
+    "zh": "新模型与新架构（循环 Transformer），并经过实际测试"
+   }
+  },
+  {
+   "id": "cyber-0452c9eee4",
+   "topic": "cyber",
+   "date": "2026-11-23",
+   "time": "11:29",
+   "source": "ZATAZ",
+   "lang": "fr",
+   "title": "BlackHat Sector : une IA offensive à louer pour 500 €",
+   "url": "https://www.zataz.com/blackhat-sector-une-ia-offensive-a-louer-pour-500-e/",
+   "note": 3,
+   "summary": {
+    "fr": "Un pirate (BlackHatSect0r) déjà associé à des intrusions contre des entreprises françaises fin octobre loue un agent IA présenté comme capable d'automatiser des attaques, entre 500 et 1 800 €. L'article retrace ses revendications (Quorum Groupe, La Mutuelle des Communes).",
+    "en": "A hacker (BlackHatSect0r), already linked to intrusions against French companies in late October, rents out an AI agent presented as able to automate attacks, for between €500 and €1,800. The article traces his claims (Quorum Groupe, La Mutuelle des Communes).",
+    "ja": "10月末にフランス企業への侵入にすでに関与したとされるハッカー（BlackHatSect0r）が、攻撃を自動化できるとうたうAIエージェントを500〜1,800ユーロで貸し出している。記事は彼の犯行声明（Quorum Groupe、La Mutuelle des Communes）をたどる。",
+    "zh": "一名黑客（BlackHatSect0r）在 10 月底已与针对法国企业的入侵事件有关，现以 500 至 1,800 欧元的价格出租一款号称能自动化攻击的 AI 智能体。文章梳理了他的声明（Quorum Groupe、La Mutuelle des Communes）。"
+   },
+   "reason": {
+    "fr": "Illustre la commercialisation d'agents IA offensifs par des acteurs actifs contre des cibles françaises",
+    "en": "Illustrates the commercialization of offensive AI agents by actors active against French targets",
+    "ja": "フランスの標的に対して活動する攻撃者による、攻撃用AIエージェントの商業化を示している",
+    "zh": "展示了针对法国目标的活跃攻击者正在将攻击型 AI 智能体商业化"
+   }
+  },
+  {
+   "id": "cyber-b49b02618e",
+   "topic": "cyber",
+   "date": "2026-11-23",
+   "time": "00:00",
+   "source": "CERT-FR",
+   "lang": "fr",
+   "title": "Bulletin d'actualité CERTFR-2026-ACT-049",
+   "url": "https://cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-049/",
+   "note": 4,
+   "summary": {
+    "fr": "Le CERT-FR revient sur les failles marquantes du 16 au 22 novembre : Danfoss AK-SM-800A (RCE), attaque par la chaîne d'approvisionnement via Optimizely, et renvoie vers CERTFR-2026-ALE-012. Il liste aussi les avis de la semaine (Oracle Java SE, SharePoint, pfSense, Junos, Chrome, Firefox…).",
+    "en": "CERT-FR reviews the notable vulnerabilities from November 16 to 22: Danfoss AK-SM-800A (RCE), a supply-chain attack via Optimizely, and refers to CERTFR-2026-ALE-012. It also lists the week's advisories (Oracle Java SE, SharePoint, pfSense, Junos, Chrome, Firefox…).",
+    "ja": "CERT-FRが11月16日から22日までの主要な脆弱性を振り返る：Danfoss AK-SM-800A（RCE）、Optimizelyを経由したサプライチェーン攻撃、そしてCERTFR-2026-ALE-012への参照。今週のアドバイザリ（Oracle Java SE、SharePoint、pfSense、Junos、Chrome、Firefoxなど）も一覧にしている。",
+    "zh": "CERT-FR 回顾了 11 月 16 日至 22 日的重要漏洞：Danfoss AK-SM-800A（远程代码执行）、经由 Optimizely 的供应链攻击，并引用 CERTFR-2026-ALE-012。还列出了本周的安全公告（Oracle Java SE、SharePoint、pfSense、Junos、Chrome、Firefox 等）。"
+   },
+   "reason": {
+    "fr": "Synthèse officielle des vulnérabilités critiques de la semaine 47, utile pour prioriser les correctifs",
+    "en": "Official summary of the critical vulnerabilities of week 47, useful for prioritizing patches",
+    "ja": "第47週の重大な脆弱性をまとめた公式資料で、パッチの優先順位付けに役立つ",
+    "zh": "第 47 周严重漏洞的官方汇总，有助于确定补丁的优先级"
+   }
+  },
   {
    "id": "dev-7339d690df",
    "topic": "dev",
@@ -484,213 +691,6 @@
     "en": "Useful technical comparison but product-oriented (publication time not given)",
     "ja": "有用な技術比較だが製品寄りの内容(公開時刻の記載なし)",
     "zh": "有用的技术对比,但偏向产品宣传(未注明发布时间)"
-   }
-  },
-  {
-   "id": "cyber-141ffcfd53",
-   "topic": "cyber",
-   "date": "2026-11-05",
-   "time": "00:00",
-   "source": "CERT-FR",
-   "lang": "fr",
-   "title": "Vulnérabilité dans OpenSSH (CERTFR-2026-ALE-015)",
-   "url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015/",
-   "note": 5,
-   "summary": {
-    "fr": "CVE-2026-123158 : contournement d'authentification dans OpenSSH avant 10.6p2, sur Linux avec musl (Alpine notamment) sans PAM ou PAM désactivé. Corriger puis redémarrer sshd, ou désactiver l'authentification par mot de passe. À vérifier dans les journaux : connexions de comptes système sans mot de passe (* dans /etc/shadow).",
-    "en": "CVE-2026-123158: authentication bypass in OpenSSH before 10.6p2, on Linux with musl (notably Alpine) without PAM or with PAM disabled. Patch and restart sshd, or disable password authentication. Check the logs for system accounts logging in without a password (* in /etc/shadow).",
-    "ja": "CVE-2026-123158:OpenSSH 10.6p2 より前のバージョンにおける認証回避の脆弱性で、musl を使う Linux(特に Alpine)で PAM なし、または PAM を無効にしている環境が対象。修正を適用して sshd を再起動するか、パスワード認証を無効にする。ログでは、パスワードのないシステムアカウント(/etc/shadow で *)によるログインを確認すること。",
-    "zh": "CVE-2026-123158:OpenSSH 10.6p2 之前版本存在身份验证绕过漏洞,影响使用 musl 的 Linux(尤其是 Alpine)且未使用 PAM 或已禁用 PAM 的系统。应打补丁并重启 sshd,或禁用密码认证。需在日志中检查无密码系统账户(/etc/shadow 中为 *)的登录记录。"
-   },
-   "reason": {
-    "fr": "Alerte en cours sur un service central en SISR, exploitation jugée triviale (heure de publication non indiquée)",
-    "en": "Active alert on a core service in network administration (SISR), exploitation deemed trivial (publication time not given)",
-    "ja": "SISR(システム・ネットワーク)の中核サービスに関する現在有効な警報で、悪用は容易と判断されている(公開時刻の記載なし)",
-    "zh": "针对 SISR(系统与网络运维)核心服务的现行警报,漏洞利用被认为十分容易(未注明发布时间)"
-   }
-  },
-  {
-   "id": "cyber-3b6a51103b",
-   "topic": "cyber",
-   "date": "2026-11-03",
-   "time": "03:24",
-   "source": "Krebs on Security",
-   "lang": "fr",
-   "title": "Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies",
-   "url": "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/",
-   "note": 5,
-   "summary": {
-    "fr": "Le botnet XCPE infectait dès l'usine des boîtiers TV Android (1,3 M) et louait leurs IP via des proxys résidentiels, en plus de la fraude publicitaire. Google a agi en justice contre les domaines ; il estime que plus de 10 M d'autres appareils peuvent être coupés. Le fabricant Videostrong est mis en cause.",
-    "en": "The XCPE botnet infected Android TV boxes (1.3M) at the factory and rented out their IP addresses through residential proxies, on top of ad fraud. Google took legal action against the domains and estimates that more than 10M other devices could be cut off. The manufacturer Videostrong is implicated.",
-    "ja": "ボットネット XCPE は Android TV ボックス(130万台)に工場出荷の段階で感染し、広告詐欺に加えて、住宅用プロキシを通じてその IP アドレスを貸し出していた。Google はドメインに対して法的措置を取り、ほかに1,000万台以上の機器を遮断できる可能性があるとしている。製造元の Videostrong の関与が指摘されている。",
-    "zh": "僵尸网络 XCPE 在出厂阶段就感染了 Android 电视盒子(130 万台),除广告欺诈外,还通过住宅代理出租其 IP 地址。Google 已对相关域名采取法律行动,并估计另有超过 1000 万台设备可被切断。制造商 Videostrong 被指涉事。"
-   },
-   "reason": {
-    "fr": "Enquête détaillée sur un démantèlement réel et la chaîne d'approvisionnement",
-    "en": "Detailed investigation into a real takedown and the supply chain",
-    "ja": "実際のテイクダウンとサプライチェーンに関する詳細な調査報道",
-    "zh": "对一次真实打击行动及其供应链的详细调查"
-   }
-  },
-  {
-   "id": "ia-20954e3ac0",
-   "topic": "ia",
-   "date": "2026-11-03",
-   "time": "01:00",
-   "source": "Hugging Face",
-   "lang": "fr",
-   "title": "CWE-bench v2: More coverage, quality, and transparency",
-   "url": "https://huggingface.co/blog/cwe-bench",
-   "note": 4,
-   "summary": {
-    "fr": "100 tâches publiques sur 91 CWE : l'agent doit trouver et corriger une faille dans un vrai dépôt, sans casser le reste. Gemini 4 Argon (67,8 %) devance de peu Claude Opus 5.5 (67,3 %) en pass@1. Environ 19 % des tâches restent échouées même par le meilleur modèle.",
-    "en": "100 public tasks across 91 CWEs: the agent must find and fix a flaw in a real repository without breaking anything else. Gemini 4 Argon (67.8%) narrowly beats Claude Opus 5.5 (67.3%) on pass@1. About 19% of tasks remain failed even by the best model.",
-    "ja": "91種類の CWE にわたる100の公開タスクで、エージェントは実際のリポジトリの脆弱性を発見し、他の部分を壊さずに修正する必要がある。pass@1 では Gemini 4 Argon(67.8%)が Claude Opus 5.5(67.3%)をわずかに上回った。最良のモデルでも約19%のタスクは失敗のままである。",
-    "zh": "100 项公开任务,涵盖 91 个 CWE:智能体需要在真实代码库中发现并修复漏洞,且不破坏其他部分。在 pass@1 上,Gemini 4 Argon(67.8%)以微弱优势领先 Claude Opus 5.5(67.3%)。即使是最好的模型,仍有约 19% 的任务失败。"
-   },
-   "reason": {
-    "fr": "Benchmark ouvert IA et sécurité, reproductible, utile pour comparer les modèles",
-    "en": "Open, reproducible AI and security benchmark, useful for comparing models",
-    "ja": "AI とセキュリティに関するオープンで再現可能なベンチマークで、モデルの比較に役立つ",
-    "zh": "开放、可复现的 AI 与安全基准,有助于比较模型"
-   }
-  },
-  {
-   "id": "dev-ffb30fef95",
-   "topic": "dev",
-   "date": "2026-11-02",
-   "time": "00:24",
-   "source": "Simon Willison",
-   "lang": "fr",
-   "title": "If in doubt, delete the uv.lock file",
-   "url": "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first/",
-   "note": 3,
-   "summary": {
-    "fr": "Avec Python 3.15, un uv.lock ancien peut figer une dépendance sans wheel compatible, ce qui fait échouer l'installation. La solution : supprimer uv.lock et relancer uv pour résoudre des versions récentes. Bon rappel sur les lockfiles et la montée de version d'un interpréteur.",
-    "en": "With Python 3.15, an old uv.lock can pin a dependency that has no compatible wheel, causing the installation to fail. The fix: delete uv.lock and rerun uv to resolve recent versions. A good reminder about lockfiles and upgrading the interpreter version.",
-    "ja": "Python 3.15では、古いuv.lockが互換性のあるwheelを持たない依存関係を固定してしまい、インストールが失敗することがある。解決策は、uv.lockを削除してuvを再実行し、新しいバージョンを解決させること。ロックファイルとインタプリタのバージョンアップについての良い教訓となる。",
-    "zh": "在 Python 3.15 下，旧的 uv.lock 可能会锁定一个没有兼容 wheel 的依赖，导致安装失败。解决办法：删除 uv.lock 并重新运行 uv，以解析出较新的版本。这是关于锁文件和解释器版本升级的一个很好的提醒。"
-   },
-   "reason": {
-    "fr": "Astuce pratique (retour d'expérience) sur la gestion de dépendances Python",
-    "en": "Practical tip (lessons learned) on Python dependency management",
-    "ja": "Pythonの依存関係管理に関する実践的なヒント（体験談）",
-    "zh": "关于 Python 依赖管理的实用技巧（经验分享）"
-   }
-  },
-  {
-   "id": "ia-d94c9f77dd",
-   "topic": "ia",
-   "date": "2026-11-02",
-   "time": "00:00",
-   "source": "Anthropic",
-   "lang": "fr",
-   "title": "Progress on provable inference for large language models",
-   "url": "https://www.anthropic.com/research/provable-inference",
-   "note": 4,
-   "summary": {
-    "fr": "FlashProve, prototype zkSNARK Apache 2.0, prouve qu'une réponse vient bien de poids engagés, sans les révéler. Sur Llama 4 Maverick : environ 110 tokens/s sur un H100, preuve de 19 Mo pour 1 024 tokens, surcoût de 70 à 95 fois. Limité en contexte et hors canaux auxiliaires.",
-    "en": "FlashProve, an Apache 2.0 zkSNARK prototype, proves that a response really comes from committed weights without revealing them. On Llama 4 Maverick: about 110 tokens/s on an H100, a 19 MB proof for 1,024 tokens, and a 70 to 95x overhead. Limited in context length and does not cover side channels.",
-    "ja": "Apache 2.0 の zkSNARK プロトタイプ FlashProve は、応答がコミットされた重みから生成されたことを、重みを明かさずに証明する。Llama 4 Maverick では H100 で約110トークン/秒、1,024トークンに対して証明は19MB、オーバーヘッドは70〜95倍。コンテキスト長に制限があり、サイドチャネルは対象外。",
-    "zh": "FlashProve 是采用 Apache 2.0 许可的 zkSNARK 原型,可在不泄露权重的情况下证明回答确实来自已承诺的权重。在 Llama 4 Maverick 上:H100 约 110 tokens/秒,1024 个 token 的证明为 19 MB,开销为 70 至 95 倍。上下文长度受限,且不涵盖侧信道。"
-   },
-   "reason": {
-    "fr": "Niveau avancé, résultats mesurés, prototype open source (heure de publication non indiquée)",
-    "en": "Advanced level, measured results, open source prototype (publication time not given)",
-    "ja": "上級者向けで、測定結果とオープンソースのプロトタイプあり(公開時刻の記載なし)",
-    "zh": "内容较深,有实测结果和开源原型(未注明发布时间)"
-   }
-  },
-  {
-   "id": "cyber-0def4a2fca",
-   "topic": "cyber",
-   "date": "2026-11-01",
-   "time": "00:15",
-   "source": "Simon Willison",
-   "lang": "fr",
-   "title": "How We Took Over ChatGPT Accounts",
-   "url": "https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/",
-   "note": 5,
-   "summary": {
-    "fr": "Parameter Labs a pu prendre le contrôle de comptes ChatGPT via les aperçus HTML : une bibliothèque (MathLive) permettait d'injecter un iframe non sandboxé, puis la CSP était contournée via l'endpoint oEmbed de YouTube. Un simple lien de partage suffisait à voler et exfiltrer des données d'un utilisateur connecté. OpenAI a corrigé et versé une prime de 5 000 $.",
-    "en": "Parameter Labs was able to take over ChatGPT accounts through HTML previews: a library (MathLive) allowed an unsandboxed iframe to be injected, and the CSP was then bypassed via YouTube's oEmbed endpoint. A simple share link was enough to steal and exfiltrate a logged-in user's data. OpenAI fixed the issue and paid a $5,000 bounty.",
-    "ja": "Parameter LabsはHTMLプレビューを通じてChatGPTアカウントを乗っ取ることに成功した。ライブラリ（MathLive）によってサンドボックス化されていないiframeを挿入でき、さらにYouTubeのoEmbedエンドポイントを使ってCSPを回避した。共有リンク一つで、ログイン中のユーザーのデータを盗み出し外部に送信できた。OpenAIは修正を行い、5,000ドルの報奨金を支払った。",
-    "zh": "Parameter Labs 通过 HTML 预览功能接管了 ChatGPT 账户：一个库（MathLive）允许注入未沙箱化的 iframe，随后借助 YouTube 的 oEmbed 端点绕过了 CSP。只需一个分享链接，就能窃取并外泄已登录用户的数据。OpenAI 已修复该问题，并支付了 5,000 美元的漏洞赏金。"
-   },
-   "reason": {
-    "fr": "Chaîne d'exploitation réelle et détaillée (iframe, postMessage, contournement CSP), corrigée",
-    "en": "Real, detailed exploit chain (iframe, postMessage, CSP bypass), now fixed",
-    "ja": "実際の詳細な攻撃チェーン（iframe、postMessage、CSP回避）、修正済み",
-    "zh": "真实且详细的漏洞利用链（iframe、postMessage、绕过 CSP），已修复"
-   }
-  },
-  {
-   "id": "ia-a1765f446c",
-   "topic": "ia",
-   "date": "2026-10-29",
-   "time": "01:00",
-   "source": "Hugging Face",
-   "lang": "fr",
-   "title": "Welcome Le Chonk: Mistral Large 4 on Hugging Face",
-   "url": "https://huggingface.co/blog/mistral-large4",
-   "note": 5,
-   "summary": {
-    "fr": "Mistral Large 4 est un MoE multimodal d'environ 1 000 milliards de paramètres (49 B actifs, 128 experts) avec un contexte de 1M tokens. Licence open-weight dérivée de MIT, avec restrictions pour les offres « model-as-a-service ». Utilisable via transformers, vLLM, llama.cpp (GGUF) ou fine-tuning avec TRL.",
-    "en": "Mistral Large 4 is a multimodal MoE with about 1 trillion parameters (49B active, 128 experts) and a 1M-token context. Open-weight licence derived from MIT, with restrictions for \"model-as-a-service\" offerings. It can be used via transformers, vLLM, llama.cpp (GGUF) or fine-tuned with TRL.",
-    "ja": "Mistral Large 4は約1兆パラメータ（アクティブ490億、128エキスパート）のマルチモーダルMoEで、100万トークンのコンテキストを持つ。MITを基にしたオープンウェイトのライセンスだが、「model-as-a-service」型の提供には制限がある。transformers、vLLM、llama.cpp（GGUF）で利用でき、TRLでのファインチューニングも可能。",
-    "zh": "Mistral Large 4 是一个约 1 万亿参数的多模态 MoE 模型（490 亿活跃参数，128 个专家），上下文长度为 100 万 token。采用源自 MIT 的开放权重许可，但对“模型即服务”类产品有限制。可通过 transformers、vLLM、llama.cpp（GGUF）使用，或用 TRL 进行微调。"
-   },
-   "reason": {
-    "fr": "Sortie majeure d'un modèle open-weight européen, détails techniques précis",
-    "en": "Major release of a European open-weight model, with precise technical details",
-    "ja": "欧州発オープンウェイトモデルの大型リリースで、技術的な詳細が正確",
-    "zh": "欧洲开放权重模型的重大发布，技术细节精确"
-   }
-  },
-  {
-   "id": "dev-d8f853e661",
-   "topic": "dev",
-   "date": "2026-10-28",
-   "time": "17:45",
-   "source": "Simon Willison",
-   "lang": "fr",
-   "title": "GitHub Octoverse 2026",
-   "url": "https://simonwillison.net/2026/Oct/28/github-octoverse-2026/",
-   "note": 3,
-   "summary": {
-    "fr": "Le rapport Octoverse 2026 annonce 220 millions de pull requests fusionnées par mois (plus que triplé en moins d'un an) et 7,38 milliards de commits mensuels. Les nouveaux dépôts doublent à 30,3 millions par mois. Simon Willison y voit l'effet de l'ingénierie agentique.",
-    "en": "The Octoverse 2026 report reports 220 million merged pull requests per month (more than tripled in under a year) and 7.38 billion commits per month. New repositories doubled to 30.3 million per month. Simon Willison sees this as the effect of agentic engineering.",
-    "ja": "Octoverse 2026レポートによると、マージされたプルリクエストは月2億2,000万件（1年足らずで3倍以上）、コミットは月73億8,000万件に達した。新規リポジトリは倍増し、月3,030万件となった。Simon Willisonはこれをエージェント型エンジニアリングの影響とみている。",
-    "zh": "Octoverse 2026 报告显示，每月合并的拉取请求达 2.2 亿次（不到一年增长了三倍多），每月提交次数达 73.8 亿次。新建仓库数翻倍，达到每月 3030 万个。Simon Willison 认为这是智能体工程带来的效应。"
-   },
-   "reason": {
-    "fr": "Chiffres d'actualité sur l'activité GitHub, commentaire bref",
-    "en": "Current figures on GitHub activity, brief commentary",
-    "ja": "GitHubの活動に関する最新の数字で、コメントは短い",
-    "zh": "关于 GitHub 活动的最新数据，评论简短"
-   }
-  },
-  {
-   "id": "dev-d4fc15392e",
-   "topic": "dev",
-   "date": "2026-10-26",
-   "time": "17:15",
-   "source": "Simon Willison",
-   "lang": "fr",
-   "title": "webframe: evaluated as a scraper and a sandbox",
-   "url": "https://simonwillison.net/2026/Oct/26/webframe-evaluation/",
-   "note": 4,
-   "summary": {
-    "fr": "webframe (Jeff Lindsay) exécute une page web dans un navigateur headless et renvoie console.log et exceptions sur stdout/stderr. Bon outil de scraping léger, comparable à shot-scraper sans Playwright. Comme bac à sable, plusieurs limites : erreurs CSP, chargements bloqués, contrôle du navigateur réduit.",
-    "en": "webframe (Jeff Lindsay) runs a web page in a headless browser and returns console.log output and exceptions on stdout/stderr. A good lightweight scraping tool, comparable to shot-scraper without Playwright. As a sandbox it has several limits: CSP errors, blocked loads, reduced browser control.",
-    "ja": "webframe（Jeff Lindsay作）はヘッドレスブラウザでWebページを実行し、console.logと例外をstdout/stderrに返す。Playwrightを使わないshot-scraperに相当する、手軽なスクレイピングツールとして優秀。サンドボックスとしてはCSPエラー、読み込みのブロック、ブラウザ制御の少なさなど、いくつかの制約がある。",
-    "zh": "webframe（Jeff Lindsay 开发）在无头浏览器中运行网页，并将 console.log 输出和异常返回到 stdout/stderr。它是一个不错的轻量级抓取工具，类似于不依赖 Playwright 的 shot-scraper。作为沙箱则有若干局限：CSP 错误、加载被阻止、对浏览器的控制有限。"
-   },
-   "reason": {
-    "fr": "Évaluation pratique d'un outil, retour d'expérience concret",
-    "en": "Hands-on evaluation of a tool, concrete feedback from experience",
-    "ja": "ツールの実践的な評価で、具体的な体験談",
-    "zh": "对工具的实际评测，具体的实践经验"
    }
   }
  ]
