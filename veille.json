@@ -1,8 +1,192 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "max_par_sujet": 10,
  "source": "Google Sheet « Veille technologique »",
  "articles": [
+  {
+   "id": "cyber-e60e38ec0b",
+   "topic": "cyber",
+   "date": "2026-12-05",
+   "time": "00:00",
+   "source": "Anthropic",
+   "lang": "fr",
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "note": 5,
+   "summary": {
+    "fr": "Des chercheurs des deux entreprises ont trouvé séparément, avec des modèles non publiés, des faiblesses dans les fondements mathématiques de cryptographies utilisées sur Internet. Les standards post-quantiques du NIST ne sont pas touchés et aucune menace immédiate n'est annoncée. Les deux avancent leur migration post-quantique au premier semestre 2027.",
+    "en": "Researchers at both companies separately found, using unreleased models, weaknesses in the mathematical foundations of cryptography used on the Internet. NIST post-quantum standards are not affected and no immediate threat is announced. Both are bringing forward their post-quantum migration to the first half of 2027.",
+    "ja": "両社の研究者が、未公開のモデルを使ってそれぞれ独自に、インターネットで使われている暗号の数学的基盤に弱点を発見しました。NISTの耐量子計算機暗号の標準は影響を受けず、差し迫った脅威は発表されていません。両社は耐量子暗号への移行を2027年上半期に前倒しします。",
+    "zh": "两家公司的研究人员借助尚未发布的模型，分别发现了互联网所用密码体系在数学基础上的弱点。NIST 后量子标准不受影响，也未宣布任何迫在眉睫的威胁。两家公司都将后量子迁移提前到 2027 年上半年。"
+   },
+   "reason": {
+    "fr": "Annonce majeure sur des faiblesses cryptographiques et la migration post-quantique",
+    "en": "Major announcement on cryptographic weaknesses and post-quantum migration",
+    "ja": "暗号の弱点と耐量子暗号への移行に関する重要な発表",
+    "zh": "关于密码学弱点和后量子迁移的重大公告"
+   }
+  },
+  {
+   "id": "ia-ed911eca18",
+   "topic": "ia",
+   "date": "2026-12-04",
+   "time": "00:00",
+   "source": "Anthropic",
+   "lang": "fr",
+   "title": "Measuring model capabilities for pacing the frontier",
+   "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+   "note": 4,
+   "summary": {
+    "fr": "Jared Kaplan compare la perte de préentraînement des modèles Anthropic et OpenAI à des indices de capacité (ECI). La perte ne capte pas les gains de l'apprentissage par renforcement et peut être manipulée. Il recommande de combiner plusieurs métriques pour encadrer le rythme de l'IA.",
+    "en": "Jared Kaplan compares the pretraining loss of Anthropic and OpenAI models against capability indices (ECI). Loss does not capture gains from reinforcement learning and can be gamed. He recommends combining several metrics to govern the pace of AI.",
+    "ja": "Jared Kaplan氏は、AnthropicとOpenAIのモデルの事前学習損失を能力指標（ECI）と比較しています。損失は強化学習による向上を捉えられず、操作される可能性もあります。AIの進展ペースを管理するには、複数の指標を組み合わせるべきだと提言しています。",
+    "zh": "Jared Kaplan 将 Anthropic 和 OpenAI 模型的预训练损失与能力指数（ECI）进行比较。损失无法反映强化学习带来的提升，而且可能被操纵。他建议结合多种指标来把控 AI 的发展节奏。"
+   },
+   "reason": {
+    "fr": "Analyse de fond sur la mesure des capacités des modèles, utile pour la gouvernance",
+    "en": "In-depth analysis of how model capabilities are measured, useful for governance",
+    "ja": "モデルの能力測定に関する掘り下げた分析で、ガバナンスに役立つ",
+    "zh": "关于模型能力衡量方式的深入分析，对治理很有参考价值"
+   }
+  },
+  {
+   "id": "ia-dbb2285f26",
+   "topic": "ia",
+   "date": "2026-12-04",
+   "time": "00:00",
+   "source": "Hugging Face",
+   "lang": "fr",
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+   "url": "https://huggingface.co/blog/qwen4",
+   "note": 4,
+   "summary": {
+    "fr": "Qwen4-35B-A3B est un modèle MoE d'environ 35B paramètres dont environ 3,8B actifs par token, sous licence Apache-2.0. Il traite texte, images et vidéos avec un contexte d'1M tokens. Versions quantifiées disponibles pour llama.cpp, MLX, vLLM ou transformers.",
+    "en": "Qwen4-35B-A3B is an MoE model with about 35B parameters, of which about 3.8B are active per token, under the Apache-2.0 license. It handles text, images and video with a 1M-token context. Quantized versions are available for llama.cpp, MLX, vLLM and transformers.",
+    "ja": "Qwen4-35B-A3Bは約350億パラメータのMoEモデルで、トークンごとに有効なのは約38億パラメータ、ライセンスはApache-2.0です。テキスト・画像・動画を扱い、コンテキストは100万トークンです。llama.cpp、MLX、vLLM、transformers向けの量子化版が提供されています。",
+    "zh": "Qwen4-35B-A3B 是一个约 350 亿参数的 MoE 模型，每个 token 约激活 38 亿参数，采用 Apache-2.0 许可证。它可处理文本、图像和视频，上下文长度达 100 万 token。已提供适用于 llama.cpp、MLX、vLLM 和 transformers 的量化版本。"
+   },
+   "reason": {
+    "fr": "Nouveau modèle ouvert Apache-2.0 exécutable en local",
+    "en": "New open Apache-2.0 model that can run locally",
+    "ja": "ローカルで実行できるApache-2.0の新しいオープンモデル",
+    "zh": "可在本地运行的 Apache-2.0 新开放模型"
+   }
+  },
+  {
+   "id": "cyber-63a3183862",
+   "topic": "cyber",
+   "date": "2026-12-03",
+   "time": "07:32",
+   "source": "ZATAZ",
+   "lang": "fr",
+   "title": "Cyberattaque à la BRED : une fuite de données confirmée",
+   "url": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/",
+   "note": 4,
+   "summary": {
+    "fr": "La BRED a confirmé une intrusion avec fuite de données, suspendu portail et appli, prévenu la CNIL et porté plainte. Moins de 3 % des clients seraient touchés (environ 51 000 selon l'estimation de ZATAZ). Risque principal : faux conseillers et SMS d'hameçonnage qui exploitent l'incident.",
+    "en": "BRED confirmed an intrusion with a data leak, suspended its portal and app, notified the CNIL and filed a complaint. Fewer than 3% of customers are reportedly affected (about 51,000 according to ZATAZ's estimate). Main risk: fake advisers and phishing text messages exploiting the incident.",
+    "ja": "BREDは情報漏えいを伴う侵入を認め、ポータルとアプリを停止し、CNILに届け出て告訴しました。影響を受けた顧客は3％未満とされています（ZATAZの推定では約5万1,000人）。主なリスクは、この事件に便乗した偽のアドバイザーやフィッシングSMSです。",
+    "zh": "BRED 银行确认遭到入侵并发生数据泄露，已暂停门户网站和应用，通知了 CNIL 并提起诉讼。据称受影响客户不到 3%（据 ZATAZ 估计约 51,000 人）。主要风险是利用此事件的假冒顾问和钓鱼短信。"
+   },
+   "reason": {
+    "fr": "Incident réel dans une banque française, bon cas de gestion de crise",
+    "en": "Real incident at a French bank, a good crisis-management case",
+    "ja": "フランスの銀行で起きた実際のインシデントで、危機管理の好例",
+    "zh": "法国一家银行的真实事件，是危机管理的良好案例"
+   }
+  },
+  {
+   "id": "ia-dc191988fd",
+   "topic": "ia",
+   "date": "2026-12-03",
+   "time": "00:00",
+   "source": "OpenAI",
+   "lang": "fr",
+   "title": "How we measure alignment",
+   "url": "https://openai.com/index/how-we-measure-alignment/",
+   "note": 4,
+   "summary": {
+    "fr": "OpenAI détaille trois approches : évaluations statiques, suivi pendant l'entraînement et le déploiement, et audits adversariaux menés par des agents. Chaque méthode a ses limites, notamment quand le modèle sait qu'il est évalué. Les modèles bien notés se comportent en général mieux en production.",
+    "en": "OpenAI details three approaches: static evaluations, monitoring during training and deployment, and adversarial audits run by agents. Each method has its limits, especially when the model knows it is being evaluated. Models that score well generally behave better in production.",
+    "ja": "OpenAIは3つの手法を詳しく説明しています：静的評価、学習中および展開中の監視、そしてエージェントによる敵対的監査です。どの手法にも限界があり、特にモデルが評価されていると気づいている場合は顕著です。高評価のモデルは、本番環境でも概して良い振る舞いをします。",
+    "zh": "OpenAI 详细介绍了三种方法：静态评估、训练和部署期间的监测，以及由智能体执行的对抗性审计。每种方法都有局限，尤其是在模型知道自己正在被评估时。评分高的模型在生产环境中通常表现也更好。"
+   },
+   "reason": {
+    "fr": "Retour d'expérience méthodologique sur l'évaluation de la sécurité des modèles",
+    "en": "Methodological write-up on evaluating model safety",
+    "ja": "モデルの安全性評価に関する方法論的な知見の共有",
+    "zh": "关于模型安全性评估的方法论经验分享"
+   }
+  },
+  {
+   "id": "cyber-5334d22b1d",
+   "topic": "cyber",
+   "date": "2026-12-02",
+   "time": "00:00",
+   "source": "CERT-FR",
+   "lang": "fr",
+   "title": "CERTFR-2026-ALE-018 : Multiples vulnérabilités dans Mitel MiCollab et MiVoice Business Solution Virtual Instance",
+   "url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
+   "note": 5,
+   "summary": {
+    "fr": "Cinq CVE dont un téléversement de fichiers sans authentification et une exécution de code à distance sur MiCollab et MiVoice BSVI. Plusieurs compromissions connues du CERT-FR, probablement via un agent automatisé. Restreindre l'accès au module de conférence, durcir, patcher via partenaire Mitel et chercher les indicateurs fournis.",
+    "en": "Five CVEs, including an unauthenticated file upload and remote code execution in MiCollab and MiVoice BSVI. CERT-FR knows of several compromises, probably carried out by an automated agent. Restrict access to the conferencing module, harden, patch through a Mitel partner and look for the indicators provided.",
+    "ja": "MiCollabおよびMiVoice BSVIに5件のCVEがあり、認証なしのファイルアップロードやリモートコード実行が含まれます。CERT-FRは複数の侵害を把握しており、自動化されたエージェントによるものとみられます。会議モジュールへのアクセスを制限し、堅牢化し、Mitelパートナー経由でパッチを適用したうえで、提供された侵害指標を調査してください。",
+    "zh": "MiCollab 和 MiVoice BSVI 存在五个 CVE，其中包括无需认证的文件上传和远程代码执行。CERT-FR 已知多起入侵事件，可能由自动化智能体发起。应限制对会议模块的访问、进行加固、通过 Mitel 合作伙伴打补丁，并排查所提供的入侵指标。"
+   },
+   "reason": {
+    "fr": "Alerte en cours, failles exploitées activement, mesures concrètes à appliquer",
+    "en": "Ongoing alert, actively exploited flaws, concrete measures to apply",
+    "ja": "現在有効なアラートで、脆弱性は積極的に悪用されており、具体的な対策が示されている",
+    "zh": "警报仍在生效，漏洞正被积极利用，并给出了可执行的具体措施"
+   }
+  },
+  {
+   "id": "dev-65d50cc0e2",
+   "topic": "dev",
+   "date": "2026-12-01",
+   "time": "22:53",
+   "source": "Simon Willison",
+   "lang": "fr",
+   "title": "ty 1.0",
+   "url": "https://simonwillison.net/2026/Dec/1/ty/",
+   "note": 3,
+   "summary": {
+    "fr": "Le vérificateur de types Python ty d'Astral passe en 1.0 et est jugé prêt pour la production. OpenAI l'utilise par défaut et annonce un gain médian de vitesse de 24x et 73 % de mémoire en moins. Simple billet de relais, sans avis détaillé de l'auteur.",
+    "en": "Astral's Python type checker ty reaches 1.0 and is considered production-ready. OpenAI uses it by default and reports a median 24x speedup and 73% less memory. A simple relay post, without a detailed opinion from the author.",
+    "ja": "AstralのPython型チェッカーtyが1.0になり、本番利用に対応したとされています。OpenAIはこれを標準で使っており、速度は中央値で24倍、メモリ使用量は73％削減と報告しています。紹介程度の短い記事で、著者の詳しい見解はありません。",
+    "zh": "Astral 的 Python 类型检查器 ty 发布 1.0，被认为已可用于生产环境。OpenAI 默认使用它，并称速度中位数提升 24 倍、内存减少 73%。这只是一篇转述性短文，作者没有给出详细评价。"
+   },
+   "reason": {
+    "fr": "Sortie d'un outil Python majeur, avec retour d'usage chez OpenAI",
+    "en": "Release of a major Python tool, with real-world feedback from OpenAI",
+    "ja": "主要なPythonツールのリリースで、OpenAIでの利用実績も紹介されている",
+    "zh": "重要 Python 工具发布，附有 OpenAI 的实际使用反馈"
+   }
+  },
+  {
+   "id": "dev-68f5336b74",
+   "topic": "dev",
+   "date": "2026-12-01",
+   "time": "00:00",
+   "source": "Docker",
+   "lang": "fr",
+   "title": "Announcing Docker VMM GA",
+   "url": "https://www.docker.com/blog/announcing-docker-vmm-ga/",
+   "note": 4,
+   "summary": {
+    "fr": "Docker VMM, la couche de virtualisation propre à Docker Desktop, passe en version stable sur macOS, Windows et Linux (Docker Desktop 4.101). Elle promet des accès disque plus rapides et rend la mémoire à l'hôte. Sur Windows, elle devient une alternative à WSL 2 et Hyper-V, gains mesurés par Docker lui-même.",
+    "en": "Docker VMM, Docker Desktop's own virtualization layer, becomes generally available on macOS, Windows and Linux (Docker Desktop 4.101). It promises faster disk access and returns memory to the host. On Windows, it becomes an alternative to WSL 2 and Hyper-V; the gains were measured by Docker itself.",
+    "ja": "Docker Desktop独自の仮想化レイヤーであるDocker VMMが、macOS・Windows・Linuxで正式版になりました（Docker Desktop 4.101）。ディスクアクセスの高速化と、ホストへのメモリ返却をうたっています。WindowsではWSL 2やHyper-Vの代替となりますが、性能向上はDocker自身が測定したものです。",
+    "zh": "Docker VMM 是 Docker Desktop 自有的虚拟化层，现已在 macOS、Windows 和 Linux 上正式发布（Docker Desktop 4.101）。它承诺更快的磁盘访问，并能将内存归还给主机。在 Windows 上，它成为 WSL 2 和 Hyper-V 的替代方案；性能提升由 Docker 自行测得。"
+   },
+   "reason": {
+    "fr": "Changement concret dans Docker Desktop, pertinent pour la virtualisation (chiffres de l'éditeur)",
+    "en": "Concrete change in Docker Desktop, relevant to virtualization (vendor figures)",
+    "ja": "Docker Desktopの具体的な変更で、仮想化に関係する（数値はベンダー発表）",
+    "zh": "Docker Desktop 的实际变化，与虚拟化相关（数据来自厂商）"
+   }
+  },
   {
    "id": "cyber-e0f29108cd",
    "topic": "cyber",
@@ -441,29 +625,6 @@
    }
   },
   {
-   "id": "ia-40e78db660",
-   "topic": "ia",
-   "date": "2026-11-13",
-   "time": "00:00",
-   "source": "Hugging Face",
-   "lang": "fr",
-   "title": "llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem",
-   "url": "https://huggingface.co/blog/ggml-org/llama-cpp-v1",
-   "note": 4,
-   "summary": {
-    "fr": "llama.cpp et ggml passent en v1.0.0 : toute rupture d'API ou d'ABI imposera désormais une nouvelle version majeure.\nLe moteur fait tourner plus de 150 architectures de modèles, quantifiés, du PC au serveur, avec des backends chargeables à l'exécution.\nDistribué via Docker, Debian, Homebrew, winget… : une base stable pour héberger des LLM en local.",
-    "en": "llama.cpp and ggml reach v1.0.0: any API or ABI break will now require a new major version.\nThe engine runs more than 150 quantised model architectures, from PC to server, with backends loadable at runtime.\nDistributed via Docker, Debian, Homebrew, winget…: a stable foundation for hosting LLMs locally.",
-    "ja": "llama.cppとggmlがv1.0.0に到達：今後APIやABIの互換性を壊す変更には新しいメジャーバージョンが必要になる。\nこのエンジンは150以上の量子化モデルアーキテクチャをPCからサーバーまで動かし、バックエンドは実行時に読み込める。\nDocker、Debian、Homebrew、wingetなどで配布：LLMをローカルで動かすための安定した基盤。",
-    "zh": "llama.cpp 和 ggml 发布 v1.0.0：今后任何 API 或 ABI 的破坏性变更都需要发布新的主版本。\n该引擎可在从 PC 到服务器的设备上运行 150 多种量化模型架构，后端可在运行时加载。\n通过 Docker、Debian、Homebrew、winget 等分发：是本地托管大语言模型的稳定基础。"
-   },
-   "reason": {
-    "fr": "Jalon de stabilité pour l'outil de référence de l'IA locale, utile en auto-hébergement.",
-    "en": "A stability milestone for the reference local-AI tool, useful for self-hosting.",
-    "ja": "ローカルAIの定番ツールにとっての安定性の節目で、セルフホスティングに有用。",
-    "zh": "本地 AI 标杆工具的稳定性里程碑，对自托管很有用。"
-   }
-  },
-  {
    "id": "ia-26498fde06",
    "topic": "ia",
    "date": "2026-11-13",
@@ -510,98 +671,6 @@
    }
   },
   {
-   "id": "cyber-9364f9baac",
-   "topic": "cyber",
-   "date": "2026-11-10",
-   "time": "22:55",
-   "source": "Krebs on Security",
-   "lang": "fr",
-   "title": "Microsoft Fixes Nearly 1,100 Security Vulnerabilities",
-   "url": "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/",
-   "note": 5,
-   "summary": {
-    "fr": "Microsoft corrige environ 1 093 failles en novembre, dont 63 critiques (moitié en exécution de code à distance).\nSeule CVE-2026-124194 (usurpation dans Outlook / Microsoft 365 Apps) est déjà exploitée ; Chrome, Firefox, Apple et Adobe corrigent aussi.\nÀ retenir : prioriser les failles exploitées (liste KEV) et vérifier réellement l'état des mises à jour.",
-    "en": "Microsoft fixes about 1,093 flaws in November, 63 of them critical (half allowing remote code execution).\nOnly CVE-2026-124194 (spoofing in Outlook / Microsoft 365 Apps) is already exploited; Chrome, Firefox, Apple and Adobe are also shipping fixes.\nKey takeaway: prioritise exploited flaws (KEV list) and actually verify the update status.",
-    "ja": "Microsoftは11月に約1,093件の脆弱性を修正し、そのうち63件が緊急（半数はリモートコード実行）。\n既に悪用されているのはCVE-2026-124194（Outlook / Microsoft 365 Appsのなりすまし）のみで、Chrome、Firefox、Apple、Adobeも修正を公開している。\n要点：悪用済みの脆弱性（KEVリスト）を優先し、更新の適用状況を実際に確認すること。",
-    "zh": "微软 11 月修复了约 1093 个漏洞，其中 63 个为严重级别（半数可远程执行代码）。\n只有 CVE-2026-124194（Outlook / Microsoft 365 应用中的欺骗漏洞）已被利用；Chrome、Firefox、Apple 和 Adobe 也发布了修复。\n要点：优先处理已被利用的漏洞（KEV 列表），并切实核查更新状态。"
-   },
-   "reason": {
-    "fr": "Patch Tuesday record avec un zero-day Outlook exploité : priorité directe pour un admin.",
-    "en": "Record Patch Tuesday with an exploited Outlook zero-day: a direct priority for an administrator.",
-    "ja": "悪用されたOutlookのゼロデイを含む過去最大規模のPatch Tuesday：管理者にとって直接の優先事項。",
-    "zh": "创纪录的补丁星期二，含一个已被利用的 Outlook 零日漏洞：管理员需直接优先处理。"
-   }
-  },
-  {
-   "id": "ia-796a7f7ee3",
-   "topic": "ia",
-   "date": "2026-11-09",
-   "time": "00:00",
-   "source": "Anthropic",
-   "lang": "fr",
-   "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
-   "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-   "note": 5,
-   "summary": {
-    "fr": "Anthropic lance Fable 5.2 (grand public, API claude-fable-5-2) et Mythos 5.2 (réservé à des organisations vérifiées, orienté cyber et sciences).\nFable 5.2 progresse en code, raisonnement et vision (ex. 69,9 % sur SWE v2) et génère environ 30 % plus vite que la 5.1.\nTarif : 8 $ / 40 $ par million de tokens (entrée / sortie), mode rapide optionnel à prix doublé.",
-    "en": "Anthropic launches Fable 5.2 (general availability, API claude-fable-5-2) and Mythos 5.2 (restricted to verified organisations, focused on cyber and science).\nFable 5.2 improves in coding, reasoning and vision (e.g. 69.9% on SWE v2) and generates about 30% faster than 5.1.\nPricing: $8 / $40 per million tokens (input / output), with an optional fast mode at double the price.",
-    "ja": "AnthropicがFable 5.2（一般提供、API名claude-fable-5-2）とMythos 5.2（認証済み組織限定、サイバーと科学向け）を発表。\nFable 5.2はコーディング、推論、画像理解が向上し（例：SWE v2で69.9%）、生成速度は5.1より約30%速い。\n料金：100万トークンあたり8ドル／40ドル（入力／出力）、オプションの高速モードは2倍の価格。",
-    "zh": "Anthropic 发布 Fable 5.2（面向大众，API 名称 claude-fable-5-2）和 Mythos 5.2（仅限经验证的机构，侧重网络安全和科学）。\nFable 5.2 在代码、推理和视觉方面均有提升（如 SWE v2 上达 69.9%），生成速度比 5.1 快约 30%。\n价格：每百万 token 8 美元 / 40 美元（输入 / 输出），可选快速模式价格翻倍。"
-   },
-   "reason": {
-    "fr": "Sortie d'un modèle de pointe avec benchmarks, tarifs et variante réservée à la cybersécurité.",
-    "en": "Release of a frontier model with benchmarks, pricing and a cybersecurity-only variant.",
-    "ja": "ベンチマーク、料金、サイバーセキュリティ専用版を伴う最先端モデルの公開。",
-    "zh": "发布前沿模型，附基准测试、价格以及网络安全专用版本。"
-   }
-  },
-  {
-   "id": "cyber-0f30337eae",
-   "topic": "cyber",
-   "date": "2026-11-09",
-   "time": "00:00",
-   "source": "CERT-FR",
-   "lang": "fr",
-   "title": "CERTFR-2026-CTI-009 – Activités cyber offensives ciblant la France menées par des acteurs iraniens liés au CGRI",
-   "url": "https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-009/",
-   "note": 5,
-   "summary": {
-    "fr": "Le CERT-FR attribue à deux unités du CGRI iranien des attaques de déstabilisation contre la France, observées depuis 2020.\nCibles : contrôleurs de réfrigération industriels (11-12 oct. 2026, alerte CERTFR-2026-ALE-012 en cours), Charlie Hebdo, un prestataire lié aux JO 2024.\nBon cas d'étude sur la sécurité des systèmes industriels exposés ; rapport complet en PDF.",
-    "en": "CERT-FR attributes destabilisation attacks against France, observed since 2020, to two units of Iran's IRGC.\nTargets: industrial refrigeration controllers (Oct 11–12, 2026, ongoing alert CERTFR-2026-ALE-012), Charlie Hebdo, a contractor linked to the 2024 Olympics.\nA good case study on the security of exposed industrial systems; full report in PDF.",
-    "ja": "CERT-FRは、2020年以降に観測されたフランスへの不安定化攻撃を、イラン革命防衛隊（IRGC）の2つの部隊によるものと特定した。\n標的：産業用冷却コントローラー（2026年10月11〜12日、継続中のアラートCERTFR-2026-ALE-012）、シャルリー・エブド、2024年五輪関連の委託業者。\n公開された産業システムのセキュリティを学ぶ良い事例。完全な報告書はPDFで公開。",
-    "zh": "CERT-FR 将自 2020 年以来观察到的针对法国的破坏稳定攻击归因于伊朗伊斯兰革命卫队的两个单位。\n目标：工业冷藏控制器（2026 年 10 月 11–12 日，警报 CERTFR-2026-ALE-012 仍在发布中）、《查理周刊》、一家与 2024 年奥运会相关的服务商。\n是研究暴露工业系统安全的良好案例；完整报告为 PDF。"
-   },
-   "reason": {
-    "fr": "Attribution officielle d'une attaque industrielle en France, liée à l'alerte en cours CERTFR-2026-ALE-012.",
-    "en": "Official attribution of an industrial attack in France, linked to the ongoing alert CERTFR-2026-ALE-012.",
-    "ja": "フランスでの産業系攻撃に関する公式な帰属判断で、継続中のアラートCERTFR-2026-ALE-012に関連。",
-    "zh": "对法国一起工业攻击的官方归因，与正在发布的警报 CERTFR-2026-ALE-012 相关。"
-   }
-  },
-  {
-   "id": "ia-594105e3c5",
-   "topic": "ia",
-   "date": "2026-11-06",
-   "time": "00:00",
-   "source": "Anthropic",
-   "lang": "fr",
-   "title": "The components of agent memory",
-   "url": "https://www.anthropic.com/research/components-of-agent-memory",
-   "note": 5,
-   "summary": {
-    "fr": "Hiérarchie de mémoire d'agent : transcriptions, notes, représentations (wikis), contexte injecté. Le « dreaming » relit hors ligne les journaux pour corriger les erreurs et réorganiser. Gains nets sur CL-Bench et sur corpus d'entreprise, mais un wiki peut dépasser son corpus sans gain réel.",
-    "en": "A hierarchy of agent memory: transcripts, notes, representations (wikis), injected context. \"Dreaming\" rereads logs offline to fix errors and reorganize. Clear gains on CL-Bench and on enterprise corpora, but a wiki can outgrow its corpus with no real benefit.",
-    "ja": "エージェントのメモリの階層:トランスクリプト、メモ、表現(wiki)、注入されるコンテキスト。「ドリーミング」はオフラインでログを読み返し、誤りの修正と再編成を行う。CL-Bench と企業コーパスでは明確な改善が見られたが、wiki がコーパス自体より大きくなっても実質的な効果がない場合がある。",
-    "zh": "智能体记忆的层级:对话记录、笔记、表示形式(wiki)、注入的上下文。“做梦”机制在离线状态下重读日志,以纠正错误并重新组织内容。在 CL-Bench 和企业语料上收益明显,但 wiki 的规模可能超过其语料却没有实际增益。"
-   },
-   "reason": {
-    "fr": "Recherche appliquée avec mesures chiffrées et limites (heure de publication non indiquée)",
-    "en": "Applied research with quantified measurements and limits (publication time not given)",
-    "ja": "数値による測定と限界を示した応用研究(公開時刻の記載なし)",
-    "zh": "应用研究,附有量化测量结果和局限说明(未注明发布时间)"
-   }
-  },
-  {
    "id": "dev-e8ad3aaf9c",
    "topic": "dev",
    "date": "2026-11-05",
@@ -622,75 +691,6 @@
     "en": "Very large-scale architecture case study, including abandoned prototypes",
     "ja": "超大規模アーキテクチャの事例で、断念したプロトタイプも紹介されている",
     "zh": "超大规模架构经验分享,包括被放弃的原型"
-   }
-  },
-  {
-   "id": "cyber-0e040b8f64",
-   "topic": "cyber",
-   "date": "2026-11-05",
-   "time": "17:36",
-   "source": "ZATAZ",
-   "lang": "fr",
-   "title": "Cyberattaque contre les frigos de l'EFS : le plasma visé",
-   "url": "https://www.zataz.com/cyberattaque-contre-les-frigos-de-lefs-le-plasma-vise/",
-   "note": 4,
-   "summary": {
-    "fr": "Trois sites de l'EFS touchés : consignes de température de chambres froides relevées à distance via la supervision d'un prestataire. Alarmes efficaces, aucun produit altéré selon l'EFS. Thème proche de l'alerte en cours CERTFR-2026-ALE-012 (contrôleurs de réfrigération), mais aucun lien établi par l'article.",
-    "en": "Three EFS (French blood service) sites hit: cold room temperature setpoints were raised remotely through a contractor's monitoring system. Alarms worked, and no product was affected according to EFS. The topic is close to the active alert CERTFR-2026-ALE-012 (refrigeration controllers), but the article establishes no link.",
-    "ja": "EFS(フランス血液機関)の3拠点が被害を受け、委託業者の監視システムを通じて冷蔵室の設定温度が遠隔で引き上げられた。警報は有効に機能し、EFS によれば製品への影響はない。現在有効な警報 CERTFR-2026-ALE-012(冷凍コントローラー)と主題は近いが、記事では関連性は示されていない。",
-    "zh": "EFS(法国血液机构)的三个站点遭到攻击:冷库的温度设定值经由一家服务商的监控系统被远程调高。警报发挥了作用,据 EFS 称没有产品受损。该事件与现行警报 CERTFR-2026-ALE-012(制冷控制器)主题相近,但文章并未确认两者有关联。"
-   },
-   "reason": {
-    "fr": "Incident français concret sur des systèmes industriels, peu de détails techniques",
-    "en": "Concrete French incident on industrial systems, few technical details",
-    "ja": "産業システムに関するフランスの具体的なインシデントだが、技術的な詳細は少ない",
-    "zh": "法国工业系统的具体事件,技术细节较少"
-   }
-  },
-  {
-   "id": "dev-de966a2c7e",
-   "topic": "dev",
-   "date": "2026-11-05",
-   "time": "05:00",
-   "source": "apalrd.net",
-   "lang": "fr",
-   "title": "mitmproxy on a transparent bridge on Linux",
-   "url": "https://www.apalrd.net/posts/2026/network_capture/",
-   "note": 4,
-   "summary": {
-    "fr": "Interception HTTPS sur une machine à deux cartes : pont br0, br_netfilter, nftables en couche 2 pour capter le TCP/443, redirection iptables vers mitmproxy en mode transparent. Le déchiffrement exige que le client accepte le certificat ; QUIC et les autres ports ne sont pas couverts. À réserver à un cadre autorisé.",
-    "en": "HTTPS interception on a machine with two network cards: br0 bridge, br_netfilter, layer 2 nftables to capture TCP/443, iptables redirect to mitmproxy in transparent mode. Decryption requires the client to accept the certificate; QUIC and other ports are not covered. For use in an authorized setting only.",
-    "ja": "2枚のネットワークカードを持つマシンでの HTTPS 傍受:br0 ブリッジ、br_netfilter、レイヤー2の nftables で TCP/443 を捕捉し、iptables で透過モードの mitmproxy にリダイレクトする。復号にはクライアントが証明書を受け入れる必要があり、QUIC やその他のポートは対象外。許可された環境でのみ使用すること。",
-    "zh": "在装有两块网卡的机器上拦截 HTTPS:使用 br0 网桥、br_netfilter、二层 nftables 捕获 TCP/443,再通过 iptables 重定向到透明模式的 mitmproxy。解密要求客户端接受证书;QUIC 和其他端口不在覆盖范围内。仅限在获得授权的环境中使用。"
-   },
-   "reason": {
-    "fr": "Tutoriel réseau avancé et directement reproductible en lab SISR",
-    "en": "Advanced networking tutorial that can be directly reproduced in a network administration (SISR) lab",
-    "ja": "SISR の実習環境でそのまま再現できる、上級者向けネットワークチュートリアル",
-    "zh": "进阶网络教程,可在 SISR 实验环境中直接复现"
-   }
-  },
-  {
-   "id": "dev-b683d1c42a",
-   "topic": "dev",
-   "date": "2026-11-05",
-   "time": "00:00",
-   "source": "Docker",
-   "lang": "fr",
-   "title": "Docker Sandboxes vs. Containers: Choosing the Right Isolation for AI Agents",
-   "url": "https://www.docker.com/blog/docker-sandboxes-vs-containers/",
-   "note": 3,
-   "summary": {
-    "fr": "Un conteneur partage le noyau de l'hôte ; une Sandbox est une microVM avec noyau et moteur Docker privés, sans exposer le socket de l'hôte, au prix de plus de mémoire et de disque. Docker recommande d'isoler l'agent et de conteneuriser l'application. Affirmations de sécurité sans évaluation indépendante.",
-    "en": "A container shares the host's kernel; a Sandbox is a microVM with its own private kernel and Docker engine, without exposing the host's socket, at the cost of more memory and disk. Docker recommends isolating the agent and containerizing the application. Security claims lack independent evaluation.",
-    "ja": "コンテナはホストのカーネルを共有するが、Sandbox は専用のカーネルと Docker エンジンを持つ microVM で、ホストのソケットを公開しない代わりにメモリとディスクの使用量が増える。Docker はエージェントを隔離し、アプリケーションをコンテナ化することを推奨している。セキュリティに関する主張は独立した評価を受けていない。",
-    "zh": "容器共享主机内核;Sandbox 则是拥有私有内核和 Docker 引擎的 microVM,不暴露主机套接字,但会占用更多内存和磁盘。Docker 建议隔离智能体并将应用容器化。其安全性声明没有经过独立评估。"
-   },
-   "reason": {
-    "fr": "Comparaison technique utile mais orientée produit (heure de publication non indiquée)",
-    "en": "Useful technical comparison but product-oriented (publication time not given)",
-    "ja": "有用な技術比較だが製品寄りの内容(公開時刻の記載なし)",
-    "zh": "有用的技术对比,但偏向产品宣传(未注明发布时间)"
    }
   }
  ]
