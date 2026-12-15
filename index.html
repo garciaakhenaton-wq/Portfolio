@@ -255,6 +255,43 @@ h2::before {
 .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--tone); box-shadow: 0 0 8px var(--tone); animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.3; transform: scale(0.7); } }
 
+/* --- Tableau de synthèse du bloc 1 (compétences x réalisations) --- */
+:root { --tb1: var(--red); --tb2: var(--pink); --tb3: #ffb02e; --tb4: var(--blue); --tb5: #c084fc; --tb6: #ff5a8a; }   /* une couleur par compétence */
+.tb-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); backdrop-filter: blur(8px); }   /* cadre en verre, défilement horizontal si l'écran est étroit */
+.tb { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.9rem; }   /* le tableau garde une largeur lisible */
+.tb th, .tb td { padding: 0.6rem 0.8rem; border-bottom: 1px solid rgba(255, 255, 255, 0.06); text-align: left; vertical-align: middle; }   /* cellules aérées, fine ligne de séparation */
+.tb thead th { position: sticky; top: 0; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: rgba(10, 6, 16, 0.92); }   /* en-tête en petites capitales */
+.tb .tb-real { width: 120px; text-align: center; color: var(--text); text-transform: none; letter-spacing: 0; font-family: var(--font); font-size: 0.8rem; line-height: 1.3; }   /* colonnes des réalisations */
+.tb tbody th { font-weight: 400; color: var(--muted); line-height: 1.4; }   /* intitulé de la sous-compétence */
+.tb th:first-child, .tb td { background: rgba(10, 6, 16, 0.92); }   /* même fond pour toutes les cellules : pas de cassure entre les colonnes */
+.tb tr:not(.tb-head) > th:first-child { position: sticky; left: 0; z-index: 1; }   /* la 1re colonne reste visible quand on fait défiler */   /* la 1re colonne reste visible quand on fait défiler */
+.tb .tb-head th { padding-top: 1rem; font-family: var(--display); font-size: 0.86rem; font-weight: 600; color: var(--text); border-bottom: 1px solid color-mix(in srgb, var(--tone) 45%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 16%, rgba(10, 6, 16, 0.92)), rgba(10, 6, 16, 0.92) 70%); }   /* titre de la compétence, teinté de sa couleur */
+.tb-n { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: 0.4rem; border-radius: 8px; font-family: var(--mono); font-size: 0.78rem; background: color-mix(in srgb, var(--tone) 30%, transparent); border: 1px solid var(--tone); }   /* pastille numérotée */
+.tb-hl { position: sticky; left: 0.8rem; display: block; max-width: calc(100vw - 6.5rem); }   /* le titre reste à l'écran et revient à la ligne */
+.tb-head th { position: static; }   /* la cellule elle-même ne colle pas */
+.tb-cov { float: right; margin-left: 0.6rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 400; color: var(--tone); }   /* « 2 / 6 » : sous-compétences mobilisées */
+.tb-id { font-family: var(--mono); font-size: 0.72rem; color: var(--tone); margin-right: 0.35rem; }   /* numéro 1.1, 1.2… */
+.tb td { text-align: center; }   /* les coches sont centrées */
+.tb td.ok span[aria-hidden] { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; font-size: 0.8rem; color: #fff; background: color-mix(in srgb, var(--tone) 55%, transparent); box-shadow: 0 0 12px color-mix(in srgb, var(--tone) 60%, transparent); }   /* coche lumineuse à la couleur de la compétence */
+.tb tbody tr:not(.tb-head):hover th, .tb tbody tr:not(.tb-head):hover td { background-color: rgba(255, 255, 255, 0.035); }   /* la ligne survolée s'éclaire */
+.tb tbody tr:not(.tb-head):hover th { color: var(--text); }   /* et son intitulé passe en clair */
+.tb-note { margin-top: 0.8rem; font-size: 0.8rem; color: var(--muted); }   /* légende sous le tableau */
+.tb-dot { display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; font-size: 0.6rem; color: #fff; background: color-mix(in srgb, var(--red) 55%, transparent); }   /* coche de la légende */
+:root[data-theme="light"] .tb thead th, :root[data-theme="light"] .tb th:first-child, :root[data-theme="light"] .tb td { background: rgba(255, 250, 247, 0.95); }   /* mode jour : fonds clairs */
+:root[data-theme="light"] .tb .tb-head th { background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 18%, #fffaf7), #fffaf7 70%); }   /* mode jour : bandeau de compétence clair */
+:root[data-theme="light"] .tb th, :root[data-theme="light"] .tb td { border-bottom-color: rgba(0, 0, 0, 0.07); }   /* mode jour : séparateurs visibles */
+:root[data-theme="light"] { --tb3: #c27a12; }   /* mode jour : or plus foncé pour rester lisible */
+
+@media (max-width: 760px) {   /* téléphone : le tableau tient presque dans la largeur */
+  .tb { min-width: 0; font-size: 0.8rem; }   /* plus de largeur minimale imposée */
+  .tb th, .tb td { padding: 0.5rem 0.45rem; }   /* cellules plus serrées */
+  .tb tr:not(.tb-head) > th:first-child { min-width: 128px; }   /* intitulés sur plusieurs lignes */
+  .tb .tb-real { width: 58px; font-size: 0.64rem; hyphens: auto; }   /* titres des réalisations sur 2-3 lignes */
+  .tb td.ok span[aria-hidden] { width: 1.3rem; height: 1.3rem; font-size: 0.7rem; }   /* coches un peu plus petites */
+  .tb .tb-head th { font-size: 0.78rem; }   /* titres de compétence plus compacts */
+  .tb-cov { float: none; display: block; margin: 0.25rem 0 0 2rem; }   /* le compteur passe sous le titre */
+}
+
 /* --- Projets : la carte s'illumine au survol --- */
 .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
 .project { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
@@ -1701,6 +1738,12 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outli
   "ja": "学習中",
   "zh": "学习中"
  },
+ "tb.lead": {"fr": "Tableau de synthèse du bloc 1 du BTS SIO : pour chaque réalisation, les compétences que j'ai mobilisées.", "en": "Summary table for block 1 of the BTS SIO: for each project, the skills I used.", "ja": "BTS SIO ブロック1のまとめ表：各制作で使ったスキル。", "zh": "BTS SIO 第1模块汇总表：每个项目中我运用的能力。"},
+ "tb.cap": {"fr": "Tableau de synthèse des compétences du bloc 1 par réalisation", "en": "Block 1 skills summary table by project", "ja": "制作別ブロック1スキルまとめ表", "zh": "按项目划分的第1模块能力汇总表"},
+ "tb.comp": {"fr": "Compétences du bloc 1", "en": "Block 1 skills", "ja": "ブロック1のスキル", "zh": "第1模块能力"},
+ "tb.yes": {"fr": "Oui", "en": "Yes", "ja": "はい", "zh": "是"},
+ "tb.legend": {"fr": "compétence mobilisée dans la réalisation", "en": "skill used in the project", "ja": "制作で使ったスキル", "zh": "该项目中运用的能力"},
+ "tb.note": {"fr": "intitulés officiels du référentiel BTS SIO (bloc 1).", "en": "official BTS SIO wording (block 1, in French).", "ja": "BTS SIO 公式の項目名（ブロック1、フランス語）。", "zh": "BTS SIO 官方条目名称（第1模块，法语）。"},
  "pr.uses": {
   "fr": "Compétences :",
   "en": "Skills:",
@@ -2281,39 +2324,54 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outli
   <section id="compétences">
     <div class="wrap">
       <h2 data-i18n="nav.skills">Compétences</h2>
-      <p class="section-hint" data-i18n="skills.hint">Clique sur une compétence pour voir un exemple.</p>
-      <ul class="skills-grid">
-        <li class="card skill" data-skill="html" tabindex="0" role="button" aria-haspopup="dialog">
-          <span class="skill-ico" aria-hidden="true">&lt;/&gt;</span>
-          <h3>HTML</h3>
-          <p data-i18n="sk.html.d">Structurer le contenu d'une page web.</p>
-          <span class="status" data-i18n="sk.status">En cours</span>
-        </li>
-        <li class="card skill" data-skill="css" tabindex="0" role="button" aria-haspopup="dialog">
-          <span class="skill-ico" aria-hidden="true">{ }</span>
-          <h3>CSS</h3>
-          <p data-i18n="sk.css.d">Mettre en forme et animer une page.</p>
-          <span class="status" data-i18n="sk.status">En cours</span>
-        </li>
-        <li class="card skill" data-skill="terminal" tabindex="0" role="button" aria-haspopup="dialog">
-          <span class="skill-ico" aria-hidden="true">&gt;_</span>
-          <h3 data-i18n="sk.term.t">Le terminal</h3>
-          <p data-i18n="sk.term.d">Piloter l'ordinateur en lignes de commande.</p>
-          <span class="status" data-i18n="sk.status">En cours</span>
-        </li>
-        <li class="card skill" data-skill="vm" tabindex="0" role="button" aria-haspopup="dialog">
-          <span class="skill-ico" aria-hidden="true">VM</span>
-          <h3 data-i18n="sk.vm.t">Créer une machine virtuelle</h3>
-          <p data-i18n="sk.vm.d">Installer un système dans un ordinateur virtuel.</p>
-          <span class="status" data-i18n="sk.status">En cours</span>
-        </li>
-        <li class="card skill" data-skill="ia" tabindex="0" role="button" aria-haspopup="dialog">
-          <span class="skill-ico" aria-hidden="true">IA</span>
-          <h3 data-i18n="sk.ia.t">Travailler avec une IA</h3>
-          <p data-i18n="sk.ia.d">Utiliser l'IA pour apprendre et automatiser.</p>
-          <span class="status" data-i18n="sk.status">En cours</span>
-        </li>
-      </ul>
+      <p class="section-hint" data-i18n="tb.lead">Tableau de synthèse du bloc 1 du BTS SIO : pour chaque réalisation, les compétences que j'ai mobilisées.</p>
+      <div class="tb-wrap">   <!-- cadre en verre ; défile à l'horizontale sur téléphone -->
+        <table class="tb">
+          <caption class="sr-only" data-i18n="tb.cap">Tableau de synthèse des compétences du bloc 1 par réalisation</caption>
+          <thead><tr><th scope="col" data-i18n="tb.comp">Compétences du bloc 1</th><th scope="col" class="tb-real"><span data-i18n="pr1.t">Ma première page web</span></th><th scope="col" class="tb-real"><span data-i18n="pr2.t">Création d&#39;un réseau LAN</span></th><th scope="col" class="tb-real"><span data-i18n="pr3.t">Portfolio avec une IA</span></th></tr></thead>
+          <tbody class="tb-bloc" style="--tone:var(--tb1)">   <!-- compétence 1 -->
+            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">1</span> Gérer le patrimoine informatique <span class="tb-cov"></span></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">1.1</span> Recenser et identifier les ressources numériques</th><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">1.2</span> Exploiter des référentiels, normes et standards adoptés par le prestataire informatique</th><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">1.3</span> Mettre en place et vérifier les niveaux d&#39;habilitation associés à un service</th><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">1.4</span> Vérifier les conditions de la continuité d&#39;un service informatique</th><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">1.5</span> Gérer des sauvegardes</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+            <tr><th scope="row"><span class="tb-id">1.6</span> Vérifier le respect des règles d&#39;utilisation des ressources numériques</th><td></td><td></td><td></td></tr>
+          </tbody>
+          <tbody class="tb-bloc" style="--tone:var(--tb2)">   <!-- compétence 2 -->
+            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">2</span> Répondre aux incidents et aux demandes d&#39;assistance et d&#39;évolution <span class="tb-cov"></span></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">2.1</span> Collecter, suivre et orienter des demandes</th><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">2.2</span> Traiter des demandes concernant les services réseau et système, applicatifs</th><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">2.3</span> Traiter des demandes concernant les applications</th><td></td><td></td><td></td></tr>
+          </tbody>
+          <tbody class="tb-bloc" style="--tone:var(--tb3)">   <!-- compétence 3 -->
+            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">3</span> Développer la présence en ligne de l&#39;organisation <span class="tb-cov"></span></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">3.1</span> Participer à la valorisation de l&#39;image de l&#39;organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+            <tr><th scope="row"><span class="tb-id">3.2</span> Référencer les services en ligne de l&#39;organisation et mesurer leur visibilité</th><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">3.3</span> Participer à l&#39;évolution d&#39;un site Web exploitant les données de l&#39;organisation</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+          </tbody>
+          <tbody class="tb-bloc" style="--tone:var(--tb4)">   <!-- compétence 4 -->
+            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">4</span> Travailler en mode projet <span class="tb-cov"></span></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">4.1</span> Analyser les objectifs et les modalités d&#39;organisation d&#39;un projet</th><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">4.2</span> Planifier les activités</th><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">4.3</span> Évaluer les indicateurs de suivi d&#39;un projet et analyser les écarts</th><td></td><td></td><td></td></tr>
+          </tbody>
+          <tbody class="tb-bloc" style="--tone:var(--tb5)">   <!-- compétence 5 -->
+            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">5</span> Mettre à disposition des utilisateurs un service informatique <span class="tb-cov"></span></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">5.1</span> Réaliser les tests d&#39;intégration et d&#39;acceptation d&#39;un service</th><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">5.2</span> Déployer un service</th><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+            <tr><th scope="row"><span class="tb-id">5.3</span> Accompagner les utilisateurs dans la mise en place d&#39;un service</th><td></td><td></td><td></td></tr>
+          </tbody>
+          <tbody class="tb-bloc" style="--tone:var(--tb6)">   <!-- compétence 6 -->
+            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">6</span> Organiser son développement professionnel <span class="tb-cov"></span></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">6.1</span> Mettre en place son environnement d&#39;apprentissage personnel</th><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+            <tr><th scope="row"><span class="tb-id">6.2</span> Mettre en œuvre des outils et stratégies de veille informationnelle</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+            <tr><th scope="row"><span class="tb-id">6.3</span> Gérer son identité professionnelle</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+            <tr><th scope="row"><span class="tb-id">6.4</span> Développer son projet professionnel</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tb-note"><span class="tb-dot" aria-hidden="true">✔</span> <span data-i18n="tb.legend">compétence mobilisée dans la réalisation</span> · <span data-i18n="tb.note">intitulés officiels du référentiel BTS SIO (bloc 1).</span></p>
     </div>
   </section>
 
@@ -5702,12 +5760,23 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outli
 })();
 </script>
 
+<!-- ============ SCRIPT : couverture du tableau de compétences ============ -->
+<script>
+(function () {
+  [].forEach.call(document.querySelectorAll(".tb-bloc"), function (b) {   /* pour chaque compétence */
+    var rows = b.querySelectorAll("tr:not(.tb-head)");                   /* ses sous-compétences */
+    var done = [].filter.call(rows, function (r) { return r.querySelector("td.ok"); }).length;   /* celles qui ont au moins une coche */
+    b.querySelector(".tb-cov").textContent = done + " / " + rows.length;   /* affichage « 2 / 6 » */
+  });
+})();
+</script>
+
 <!-- ============ SCRIPT 7 : apparition en fondu au défilement ============ -->
 <script>
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) return;   /* sans animation : tout reste visible */
-  var els = document.querySelectorAll("main section:not(.hero) h2, .section-hint, .about-card, .cv-btn, .skill, .project, .contact-card, .vt-card, .timeline h3, .vy-lead, footer .wrap");
+  var els = document.querySelectorAll("main section:not(.hero) h2, .section-hint, .about-card, .cv-btn, .skill, .tb-wrap, .project, .contact-card, .vt-card, .timeline h3, .vy-lead, footer .wrap");
   /* Cascade : dans une même grille, chaque carte arrive un peu après la précédente */
   [].forEach.call(els, function (el) {
     var sib = el.parentElement ? [].filter.call(el.parentElement.children, function (c) { return c.matches(".skill, .project, .contact-card, .vt-card, .tl-item"); }) : [];
