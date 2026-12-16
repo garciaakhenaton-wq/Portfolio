@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GARCIA Akhenaton – Portfolio BTS SIO SLAM</title>
-<meta name="claude:search" content="Portfolio d'un étudiant en BTS SIO SLAM, sur un thème spatial en 3D avec un vaisseau et une Terre. On y trouve un parcours, un tableau de synthèse des compétences du bloc 1, des projets (LevelLife, GLPI, IA locale, jardin 3D), une veille technologique à explorer depuis la Terre et un contact. Style sombre rouge, orange et violet, en quatre langues.">
+<meta name="claude:search" content="Portfolio d'un étudiant en BTS SIO SLAM, sur un thème spatial en 3D avec un vaisseau et une Terre. On y trouve un parcours, un tableau de synthèse des compétences du bloc 1, une fiche détaillée par compétence avec son statut, des projets (LevelLife, GLPI, IA locale, jardin 3D), une veille technologique à explorer depuis la Terre et un contact. Style sombre rouge, orange et violet, en quatre langues.">
 <!-- Polices : Unbounded (titres, large et futuriste), Space Grotesk (texte), JetBrains Mono (code) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -292,6 +292,73 @@ h2::before {
   .tb .tb-head th { font-size: 0.78rem; }   /* titres de compétence plus compacts */
   .tb-cov { float: none; display: block; margin: 0.25rem 0 0 2rem; }   /* le compteur passe sous le titre */
 }
+
+/* --- Fiches par compétence (épreuve E5) --- */
+:root { --st-ok: var(--blue); --st-wip: #ffb02e; --st-todo: #c084fc; }   /* couleurs des statuts : bleu, or, mauve */
+:root[data-theme="light"] { --st-wip: #a8650c; --st-todo: #7c3aed; }   /* mode jour : versions plus foncées */
+.st-ok { --st: var(--st-ok); } .st-wip { --st: var(--st-wip); } .st-todo { --st: var(--st-todo); }   /* chaque statut prend sa couleur */
+.tb-swipe { display: none; margin-top: 0.5rem; font-size: 0.78rem; color: var(--muted); }   /* aide au défilement, téléphone seulement */
+.tb .tb-go { color: inherit; text-decoration: none; border-bottom: 1px dashed color-mix(in srgb, var(--pink) 60%, transparent); }   /* en-tête de colonne = lien vers la réalisation */
+.tb .tb-go:hover, .tb .tb-go:focus-visible { color: var(--pink); }   /* le lien s'allume au survol */
+.tb-more { margin-left: 0.6rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--tone) 60%, transparent); background: transparent; color: var(--text); font: 500 0.72rem var(--font); cursor: pointer; vertical-align: middle; transition: background 0.2s ease; }   /* bouton « Voir la fiche » dans le tableau */
+.tb-more:hover, .tb-more:focus-visible { background: color-mix(in srgb, var(--tone) 25%, transparent); }   /* survol du bouton */
+.cp { margin-top: 3rem; scroll-margin-top: 1.5rem; min-width: 0; max-width: 100%; }   /* bloc des fiches, sous le tableau ; ne dépasse jamais la largeur */
+.cp-h { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 0; }   /* titre « Les 6 compétences en détail » */
+.cp-lead { margin: 0.5rem 0 0; max-width: 70ch; color: var(--muted); }   /* phrase d'introduction */
+.cp-lang:empty { display: none; } .cp-lang { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--muted); font-style: italic; }   /* note de langue (hors français) */
+.cp-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1.1rem 0 1.2rem; }   /* légende des statuts */
+.st { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.8rem; color: var(--st); border: 1px solid color-mix(in srgb, var(--st) 50%, transparent); background: color-mix(in srgb, var(--st) 8%, transparent); }   /* pastille de légende */
+.st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--st); }   /* point de couleur */
+.st b { font-family: var(--mono); color: var(--text); }   /* nombre de compétences */
+.cp-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; max-width: 100%; min-width: 0; }   /* 6 onglets côte à côte */
+.cp-tab { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; padding: 0.8rem 0.85rem 0.9rem; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 500 0.8rem/1.3 var(--font); text-align: left; cursor: pointer; transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }   /* onglet en verre */
+.cp-tab:hover { transform: translateY(-3px); color: var(--text); border-color: color-mix(in srgb, var(--tone) 60%, transparent); }   /* survol : l'onglet se soulève */
+.cp-tab[aria-selected="true"] { color: var(--text); border-color: var(--tone); box-shadow: 0 0 26px color-mix(in srgb, var(--tone) 35%, transparent), inset 0 0 20px color-mix(in srgb, var(--tone) 12%, transparent); }   /* onglet actif lumineux */
+.cp-tab:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }   /* focus clavier visible */
+.cp-n { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 9px; font-family: var(--mono); font-size: 0.85rem; color: var(--text); background: color-mix(in srgb, var(--tone) 30%, transparent); border: 1px solid var(--tone); }   /* numéro de compétence */
+.st-dot { position: absolute; top: 0.85rem; right: 0.85rem; width: 9px; height: 9px; border-radius: 50%; background: var(--st); box-shadow: 0 0 8px var(--st); }   /* statut en un coup d'œil */
+.cp-panel { margin-top: 1rem; padding: clamp(1.1rem, 2.5vw, 1.8rem); border-radius: 20px; border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 10%, var(--surface)), var(--surface) 55%); backdrop-filter: blur(8px); }   /* panneau de la fiche */
+.cp-panel:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }   /* focus clavier */
+.cp.js .cp-panel[hidden] { display: none; }   /* une seule fiche visible à la fois (sinon toutes, sans JavaScript) */
+.cp.js .cp-panel.in { animation: cpIn 0.45s ease both; }   /* apparition en fondu */
+@keyframes cpIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }   /* glisse vers le haut */
+.cp-top { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }   /* en-tête de la fiche */
+.cp-big { font-family: var(--display); font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 700; line-height: 1; color: var(--tone); text-shadow: 0 0 24px color-mix(in srgb, var(--tone) 50%, transparent); }   /* grand numéro */
+.cp-ti { flex: 1 1 260px; }   /* titre et sous-titre */
+.cp-kick { margin: 0; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }   /* « Compétence 1 · 3 / 6 » */
+.cp-ti h4 { margin: 0.25rem 0 0; font-family: var(--display); font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.2; }   /* intitulé officiel */
+.st-badge { --tone: var(--st); align-self: center; font-size: 0.8rem; }   /* badge de statut (réutilise .status) */
+.cp-reals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; margin-top: 1.3rem; }   /* cartes des réalisations */
+.cp-real { display: flex; flex-direction: column; padding: 1.1rem 1.15rem; border-radius: 16px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.22); transition: border-color 0.25s ease, transform 0.25s ease; }   /* une réalisation */
+:root[data-theme="light"] .cp-real { background: rgba(255, 255, 255, 0.6); }   /* mode jour : carte claire */
+.cp-real:hover { border-color: color-mix(in srgb, var(--tone) 55%, transparent); transform: translateY(-3px); }   /* survol */
+.cp-rtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }   /* nom + sous-compétences */
+.cp-real h5 { margin: 0; font-family: var(--display); font-size: 1.02rem; }   /* nom de la réalisation */
+.cp-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: flex-end; }   /* étiquettes 1.1, 1.2… */
+.cp-tag { padding: 0.1rem 0.45rem; border-radius: 6px; font-family: var(--mono); font-size: 0.72rem; color: var(--text); background: color-mix(in srgb, var(--tone) 28%, transparent); border: 1px solid color-mix(in srgb, var(--tone) 60%, transparent); white-space: nowrap; }   /* étiquette de sous-compétence */
+.cp-tag-soft { background: transparent; color: var(--muted); border-style: dashed; font-family: var(--font); }   /* « Première approche » */
+.cp-lab { margin: 0.9rem 0 0.2rem; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone); }   /* « Ce que j'ai fait », « Lien avec la compétence » */
+.cp-real p:not(.cp-lab) { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--text); opacity: 0.88; }   /* textes des réalisations */
+.cp-go { align-self: flex-start; margin-top: auto; padding-top: 1rem; font-size: 0.86rem; font-weight: 600; color: var(--text); text-decoration: none; }   /* lien vers la réalisation */
+.cp-go span:first-child { border-bottom: 1px solid var(--pink); }   /* soulignement orange */
+.cp-go:hover, .cp-go:focus-visible { color: var(--pink); }   /* survol */
+.cp-gap { margin: 1.2rem 0 0; padding: 0.8rem 1rem; border-radius: 12px; border-left: 3px solid var(--st-todo); background: color-mix(in srgb, var(--st-todo) 8%, transparent); font-size: 0.9rem; color: var(--text); }   /* ce qui reste à consolider */
+.cp-gap b { display: block; margin-bottom: 0.2rem; font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--st-todo); }   /* intitulé « À consolider » */
+.cp-nav { display: flex; justify-content: space-between; gap: 0.6rem; margin-top: 1.2rem; }   /* boutons précédent / suivant */
+.cp-step { padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 500 0.85rem var(--font); cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease; }   /* bouton de navigation */
+.cp-step:hover, .cp-step:focus-visible { border-color: var(--pink); color: var(--pink); }   /* survol */
+.cp-next { margin-left: auto; }   /* « suivante » toujours à droite */
+.cp:not(.js) .cp-nav, .cp:not(.js) .cp-tabs { display: none; }   /* sans JavaScript : toutes les fiches à la suite, sans onglets */
+.project.flash { animation: flash 1.8s ease; }   /* la réalisation visée s'illumine */
+@keyframes flash { 0%, 100% { box-shadow: none; } 25%, 60% { border-color: var(--pink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pink) 60%, transparent), 0 0 40px rgba(255, 90, 40, 0.45); } }   /* halo orange */
+@media (max-width: 900px) { .cp-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* tablette : 2 rangées de 3 */
+@media (max-width: 560px) {   /* téléphone */
+  .cp-tabs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; }   /* onglets en bande qui défile */
+  .cp-tab { flex: 0 0 9.5rem; scroll-snap-align: start; }   /* largeur fixe par onglet */
+  .tb-swipe { display: block; }   /* l'aide au défilement du tableau apparaît */
+  .cp-nav { flex-direction: column; } .cp-next { margin-left: 0; }   /* boutons empilés */
+}
+@media (prefers-reduced-motion: reduce) { .cp.js .cp-panel.in, .project.flash { animation: none; } .cp-tab, .cp-real { transition: none; } }   /* respect du réglage « réduire les animations » */
 
 /* --- Projets : la carte s'illumine au survol --- */
 .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
@@ -1766,6 +1833,30 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outli
  "pr8.t": {"fr": "L'IA voit-elle vraiment ?", "en": "Does AI really see?", "ja": "AIは本当に見えている？", "zh": "AI真的看得见吗？"},
  "pr8.d": {"fr": "Une IA de vision a compté des pièces de briques sur une photo. J'ai vérifié son inventaire en recomptant à la main et corrigé ses erreurs, pour arriver à 202 pièces en JSON.", "en": "A vision AI counted brick parts in a photo. I checked its inventory by counting by hand and fixed its mistakes, ending with 202 parts in JSON.", "ja": "画像認識AIが写真のブロック部品を数えました。手で数え直してAIの在庫を確認し、間違いを直して、JSONで202個にまとめました。", "zh": "视觉AI数了照片里的积木零件。我亲手重新数了一遍来核对，改正了它的错误，最后得到JSON格式的202个零件。"},
  "pr8.u": {"fr": "IA de vision, JSON, vérification", "en": "Vision AI, JSON, checking", "ja": "画像認識AI、JSON、検証", "zh": "视觉AI、JSON、核对"},
+ "cp.h": {"fr": "Les 6 compétences en détail", "en": "The 6 skills in detail", "ja": "6つのスキルの詳細", "zh": "6项能力详解"},
+ "cp.lead": {"fr": "Pour chaque compétence : les réalisations qui la prouvent, ce que j'ai fait moi-même, le lien avec la compétence et où j'en suis en 1re année.", "en": "For each skill: the projects that prove it, what I did myself, how it links to the skill and where I stand in my first year.", "ja": "各スキルについて：それを示す制作、自分で行ったこと、スキルとのつながり、1年目の現在地。", "zh": "每项能力：证明它的项目、我亲自做了什么、与能力的联系，以及我在一年级的进度。"},
+ "cp.lang": {"fr": "", "en": "Details are written in French, the language of the exam.", "ja": "詳細は試験の言語であるフランス語で書かれています。", "zh": "详细内容用法语撰写，即考试语言。"},
+ "cp.tabs": {"fr": "Compétences du bloc 1", "en": "Block 1 skills", "ja": "ブロック1のスキル", "zh": "第1模块能力"},
+ "cp.comp": {"fr": "Compétence", "en": "Skill", "ja": "スキル", "zh": "能力"},
+ "cp.subs": {"fr": "sous-compétences mobilisées", "en": "sub-skills used", "ja": "使ったサブスキル", "zh": "运用的子能力"},
+ "cp.did": {"fr": "Ce que j'ai fait", "en": "What I did", "ja": "自分で行ったこと", "zh": "我做了什么"},
+ "cp.why": {"fr": "Lien avec la compétence", "en": "Link with the skill", "ja": "スキルとのつながり", "zh": "与能力的联系"},
+ "cp.go": {"fr": "Voir la réalisation", "en": "See the project", "ja": "制作を見る", "zh": "查看项目"},
+ "cp.gap": {"fr": "À consolider", "en": "Still to build", "ja": "これから伸ばすこと", "zh": "有待加强"},
+ "cp.first": {"fr": "Première approche", "en": "First attempt", "ja": "最初の一歩", "zh": "初步尝试"},
+ "cp.prev": {"fr": "Compétence précédente", "en": "Previous skill", "ja": "前のスキル", "zh": "上一项能力"},
+ "cp.next": {"fr": "Compétence suivante", "en": "Next skill", "ja": "次のスキル", "zh": "下一项能力"},
+ "cp.see": {"fr": "Voir la fiche", "en": "See details", "ja": "詳細を見る", "zh": "查看详情"},
+ "st.ok": {"fr": "Travaillée", "en": "Worked on", "ja": "取り組み済み", "zh": "已练习"},
+ "st.wip": {"fr": "En cours d'acquisition", "en": "In progress", "ja": "習得中", "zh": "正在掌握"},
+ "st.todo": {"fr": "À développer", "en": "To develop", "ja": "これから", "zh": "有待发展"},
+ "tb.swipe": {"fr": "Fais glisser le tableau vers la gauche pour voir toutes les réalisations.", "en": "Swipe the table left to see every project.", "ja": "表を左にスワイプするとすべての制作が見られます。", "zh": "向左滑动表格可查看全部项目。"},
+ "tbc.web": {"fr": "Page web", "en": "Web page", "ja": "Webページ", "zh": "网页"},
+ "tbc.lan": {"fr": "Réseau LAN", "en": "LAN", "ja": "LAN", "zh": "局域网"},
+ "tbc.folio": {"fr": "Portfolio", "en": "Portfolio", "ja": "ポートフォリオ", "zh": "作品集"},
+ "tbc.glpi": {"fr": "GLPI", "en": "GLPI", "ja": "GLPI", "zh": "GLPI"},
+ "tbc.life": {"fr": "LevelLife", "en": "LevelLife", "ja": "LevelLife", "zh": "LevelLife"},
+ "tbc.llm": {"fr": "IA locale", "en": "Local AI", "ja": "ローカルAI", "zh": "本地AI"},
  "pr.uses": {
   "fr": "Compétences :",
   "en": "Skills:",
@@ -2350,50 +2441,255 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outli
       <div class="tb-wrap">   <!-- cadre en verre ; défile à l'horizontale sur téléphone -->
         <table class="tb">
           <caption class="sr-only" data-i18n="tb.cap">Tableau de synthèse des compétences du bloc 1 par réalisation</caption>
-          <thead><tr><th scope="col" data-i18n="tb.comp">Compétences du bloc 1</th><th scope="col" class="tb-real"><span data-i18n="pr1.t">Ma première page web</span></th><th scope="col" class="tb-real"><span data-i18n="pr2.t">Création d&#39;un réseau LAN</span></th><th scope="col" class="tb-real"><span data-i18n="pr3.t">Portfolio avec une IA</span></th></tr></thead>
+          <thead><tr><th scope="col" data-i18n="tb.comp">Compétences du bloc 1</th><th scope="col" class="tb-real"><a href="#proj-page-web" class="tb-go" data-i18n="tbc.web">Page web</a></th><th scope="col" class="tb-real"><a href="#proj-lan" class="tb-go" data-i18n="tbc.lan">Réseau LAN</a></th><th scope="col" class="tb-real"><a href="#proj-portfolio" class="tb-go" data-i18n="tbc.folio">Portfolio</a></th><th scope="col" class="tb-real"><a href="#proj-glpi" class="tb-go" data-i18n="tbc.glpi">GLPI</a></th><th scope="col" class="tb-real"><a href="#proj-levellife" class="tb-go" data-i18n="tbc.life">LevelLife</a></th><th scope="col" class="tb-real"><a href="#proj-ia-locale" class="tb-go" data-i18n="tbc.llm">IA locale</a></th></tr></thead>
           <tbody class="tb-bloc" style="--tone:var(--tb1)">   <!-- compétence 1 -->
-            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">1</span> Gérer le patrimoine informatique <span class="tb-cov"></span></span></th></tr>
-            <tr><th scope="row"><span class="tb-id">1.1</span> Recenser et identifier les ressources numériques</th><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td></tr>
-            <tr><th scope="row"><span class="tb-id">1.2</span> Exploiter des référentiels, normes et standards adoptés par le prestataire informatique</th><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td></tr>
-            <tr><th scope="row"><span class="tb-id">1.3</span> Mettre en place et vérifier les niveaux d&#39;habilitation associés à un service</th><td></td><td></td><td></td></tr>
-            <tr><th scope="row"><span class="tb-id">1.4</span> Vérifier les conditions de la continuité d&#39;un service informatique</th><td></td><td></td><td></td></tr>
-            <tr><th scope="row"><span class="tb-id">1.5</span> Gérer des sauvegardes</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
-            <tr><th scope="row"><span class="tb-id">1.6</span> Vérifier le respect des règles d&#39;utilisation des ressources numériques</th><td></td><td></td><td></td></tr>
+            <tr class="tb-head"><th scope="rowgroup" colspan="7"><span class="tb-hl"><span class="tb-n">1</span> Gérer le patrimoine informatique <span class="tb-cov"></span> <button type="button" class="tb-more" data-cp="1"><span data-i18n="cp.see">Voir la fiche</span> <span aria-hidden="true">↓</span></button></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">1.1</span> Recenser et identifier les ressources numériques</th><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">1.2</span> Exploiter des référentiels, normes et standards adoptés par le prestataire informatique</th><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">1.3</span> Mettre en place et vérifier les niveaux d&#39;habilitation associés à un service</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">1.4</span> Vérifier les conditions de la continuité d&#39;un service informatique</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">1.5</span> Gérer des sauvegardes</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">1.6</span> Vérifier le respect des règles d&#39;utilisation des ressources numériques</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
           </tbody>
           <tbody class="tb-bloc" style="--tone:var(--tb2)">   <!-- compétence 2 -->
-            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">2</span> Répondre aux incidents et aux demandes d&#39;assistance et d&#39;évolution <span class="tb-cov"></span></span></th></tr>
-            <tr><th scope="row"><span class="tb-id">2.1</span> Collecter, suivre et orienter des demandes</th><td></td><td></td><td></td></tr>
-            <tr><th scope="row"><span class="tb-id">2.2</span> Traiter des demandes concernant les services réseau et système, applicatifs</th><td></td><td></td><td></td></tr>
-            <tr><th scope="row"><span class="tb-id">2.3</span> Traiter des demandes concernant les applications</th><td></td><td></td><td></td></tr>
+            <tr class="tb-head"><th scope="rowgroup" colspan="7"><span class="tb-hl"><span class="tb-n">2</span> Répondre aux incidents et aux demandes d&#39;assistance et d&#39;évolution <span class="tb-cov"></span> <button type="button" class="tb-more" data-cp="2"><span data-i18n="cp.see">Voir la fiche</span> <span aria-hidden="true">↓</span></button></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">2.1</span> Collecter, suivre et orienter des demandes</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">2.2</span> Traiter des demandes concernant les services réseau et système, applicatifs</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">2.3</span> Traiter des demandes concernant les applications</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
           </tbody>
           <tbody class="tb-bloc" style="--tone:var(--tb3)">   <!-- compétence 3 -->
-            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">3</span> Développer la présence en ligne de l&#39;organisation <span class="tb-cov"></span></span></th></tr>
-            <tr><th scope="row"><span class="tb-id">3.1</span> Participer à la valorisation de l&#39;image de l&#39;organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
-            <tr><th scope="row"><span class="tb-id">3.2</span> Référencer les services en ligne de l&#39;organisation et mesurer leur visibilité</th><td></td><td></td><td></td></tr>
-            <tr><th scope="row"><span class="tb-id">3.3</span> Participer à l&#39;évolution d&#39;un site Web exploitant les données de l&#39;organisation</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+            <tr class="tb-head"><th scope="rowgroup" colspan="7"><span class="tb-hl"><span class="tb-n">3</span> Développer la présence en ligne de l&#39;organisation <span class="tb-cov"></span> <button type="button" class="tb-more" data-cp="3"><span data-i18n="cp.see">Voir la fiche</span> <span aria-hidden="true">↓</span></button></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">3.1</span> Participer à la valorisation de l&#39;image de l&#39;organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">3.2</span> Référencer les services en ligne de l&#39;organisation et mesurer leur visibilité</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">3.3</span> Participer à l&#39;évolution d&#39;un site Web exploitant les données de l&#39;organisation</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td><td></td></tr>
           </tbody>
           <tbody class="tb-bloc" style="--tone:var(--tb4)">   <!-- compétence 4 -->
-            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">4</span> Travailler en mode projet <span class="tb-cov"></span></span></th></tr>
-            <tr><th scope="row"><span class="tb-id">4.1</span> Analyser les objectifs et les modalités d&#39;organisation d&#39;un projet</th><td></td><td></td><td></td></tr>
-            <tr><th scope="row"><span class="tb-id">4.2</span> Planifier les activités</th><td></td><td></td><td></td></tr>
-            <tr><th scope="row"><span class="tb-id">4.3</span> Évaluer les indicateurs de suivi d&#39;un projet et analyser les écarts</th><td></td><td></td><td></td></tr>
+            <tr class="tb-head"><th scope="rowgroup" colspan="7"><span class="tb-hl"><span class="tb-n">4</span> Travailler en mode projet <span class="tb-cov"></span> <button type="button" class="tb-more" data-cp="4"><span data-i18n="cp.see">Voir la fiche</span> <span aria-hidden="true">↓</span></button></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">4.1</span> Analyser les objectifs et les modalités d&#39;organisation d&#39;un projet</th><td></td><td></td><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">4.2</span> Planifier les activités</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">4.3</span> Évaluer les indicateurs de suivi d&#39;un projet et analyser les écarts</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
           </tbody>
           <tbody class="tb-bloc" style="--tone:var(--tb5)">   <!-- compétence 5 -->
-            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">5</span> Mettre à disposition des utilisateurs un service informatique <span class="tb-cov"></span></span></th></tr>
-            <tr><th scope="row"><span class="tb-id">5.1</span> Réaliser les tests d&#39;intégration et d&#39;acceptation d&#39;un service</th><td></td><td></td><td></td></tr>
-            <tr><th scope="row"><span class="tb-id">5.2</span> Déployer un service</th><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
-            <tr><th scope="row"><span class="tb-id">5.3</span> Accompagner les utilisateurs dans la mise en place d&#39;un service</th><td></td><td></td><td></td></tr>
+            <tr class="tb-head"><th scope="rowgroup" colspan="7"><span class="tb-hl"><span class="tb-n">5</span> Mettre à disposition des utilisateurs un service informatique <span class="tb-cov"></span> <button type="button" class="tb-more" data-cp="5"><span data-i18n="cp.see">Voir la fiche</span> <span aria-hidden="true">↓</span></button></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">5.1</span> Réaliser les tests d&#39;intégration et d&#39;acceptation d&#39;un service</th><td></td><td></td><td></td><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+            <tr><th scope="row"><span class="tb-id">5.2</span> Déployer un service</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">5.3</span> Accompagner les utilisateurs dans la mise en place d&#39;un service</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
           </tbody>
           <tbody class="tb-bloc" style="--tone:var(--tb6)">   <!-- compétence 6 -->
-            <tr class="tb-head"><th scope="rowgroup" colspan="4"><span class="tb-hl"><span class="tb-n">6</span> Organiser son développement professionnel <span class="tb-cov"></span></span></th></tr>
-            <tr><th scope="row"><span class="tb-id">6.1</span> Mettre en place son environnement d&#39;apprentissage personnel</th><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
-            <tr><th scope="row"><span class="tb-id">6.2</span> Mettre en œuvre des outils et stratégies de veille informationnelle</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
-            <tr><th scope="row"><span class="tb-id">6.3</span> Gérer son identité professionnelle</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
-            <tr><th scope="row"><span class="tb-id">6.4</span> Développer son projet professionnel</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+            <tr class="tb-head"><th scope="rowgroup" colspan="7"><span class="tb-hl"><span class="tb-n">6</span> Organiser son développement professionnel <span class="tb-cov"></span> <button type="button" class="tb-more" data-cp="6"><span data-i18n="cp.see">Voir la fiche</span> <span aria-hidden="true">↓</span></button></span></th></tr>
+            <tr><th scope="row"><span class="tb-id">6.1</span> Mettre en place son environnement d&#39;apprentissage personnel</th><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td></tr>
+            <tr><th scope="row"><span class="tb-id">6.2</span> Mettre en œuvre des outils et stratégies de veille informationnelle</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">6.3</span> Gérer son identité professionnelle</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><span class="tb-id">6.4</span> Développer son projet professionnel</th><td></td><td></td><td class="ok"><span aria-hidden="true">✔</span><span class="sr-only" data-i18n="tb.yes">Oui</span></td><td></td><td></td><td></td></tr>
           </tbody>
         </table>
       </div>
+      <p class="tb-swipe" data-i18n="tb.swipe">Fais glisser le tableau vers la gauche pour voir toutes les réalisations.</p>
       <p class="tb-note"><span class="tb-dot" aria-hidden="true">✔</span> <span data-i18n="tb.legend">compétence mobilisée dans la réalisation</span> · <span data-i18n="tb.note">intitulés officiels du référentiel BTS SIO (bloc 1).</span></p>
+      <!-- Fiches détaillées : une par compétence, avec les réalisations qui la prouvent -->
+      <div class="cp" id="cp">
+        <h3 class="cp-h" data-i18n="cp.h">Les 6 compétences en détail</h3>
+        <p class="cp-lead" data-i18n="cp.lead">Pour chaque compétence : les réalisations qui la prouvent, ce que j'ai fait moi-même, le lien avec la compétence et où j'en suis en 1re année.</p>
+        <p class="cp-lang" data-i18n="cp.lang"></p>
+        <ul class="cp-legend">   <!-- légende des statuts, avec leur nombre -->
+          <li class="st st-ok"><span data-i18n="st.ok">Travaillée</span> <b>2</b></li>
+          <li class="st st-wip"><span data-i18n="st.wip">En cours d'acquisition</span> <b>3</b></li>
+          <li class="st st-todo"><span data-i18n="st.todo">À développer</span> <b>1</b></li>
+        </ul>
+        <div class="cp-tabs" role="tablist" aria-label="Compétences du bloc 1" data-i18n-aria="cp.tabs">
+          <button type="button" role="tab" class="cp-tab" id="cp-tab-1" aria-controls="cp-p1" aria-selected="true" tabindex="0" style="--tone:var(--tb1)"><span class="cp-n">1</span><span class="cp-tt">Gérer le patrimoine informatique</span><span class="st-dot st-wip" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="cp-tab" id="cp-tab-2" aria-controls="cp-p2" aria-selected="false" tabindex="-1" style="--tone:var(--tb2)"><span class="cp-n">2</span><span class="cp-tt">Répondre aux incidents et aux demandes d&#39;assistance et d&#39;évolution</span><span class="st-dot st-todo" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="cp-tab" id="cp-tab-3" aria-controls="cp-p3" aria-selected="false" tabindex="-1" style="--tone:var(--tb3)"><span class="cp-n">3</span><span class="cp-tt">Développer la présence en ligne de l&#39;organisation</span><span class="st-dot st-ok" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="cp-tab" id="cp-tab-4" aria-controls="cp-p4" aria-selected="false" tabindex="-1" style="--tone:var(--tb4)"><span class="cp-n">4</span><span class="cp-tt">Travailler en mode projet</span><span class="st-dot st-wip" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="cp-tab" id="cp-tab-5" aria-controls="cp-p5" aria-selected="false" tabindex="-1" style="--tone:var(--tb5)"><span class="cp-n">5</span><span class="cp-tt">Mettre à disposition des utilisateurs un service informatique</span><span class="st-dot st-wip" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="cp-tab" id="cp-tab-6" aria-controls="cp-p6" aria-selected="false" tabindex="-1" style="--tone:var(--tb6)"><span class="cp-n">6</span><span class="cp-tt">Organiser son développement professionnel</span><span class="st-dot st-ok" aria-hidden="true"></span></button>
+        </div>
+        <div class="cp-panel" role="tabpanel" id="cp-p1" aria-labelledby="cp-tab-1" tabindex="0" style="--tone:var(--tb1)">
+          <header class="cp-top">
+            <span class="cp-big" aria-hidden="true">1</span>
+            <div class="cp-ti"><p class="cp-kick"><span data-i18n="cp.comp">Compétence</span> 1 · <span>3 / 6</span> <span data-i18n="cp.subs">sous-compétences mobilisées</span></p><h4>Gérer le patrimoine informatique</h4></div>
+            <span class="status st-badge st-wip" data-i18n="st.wip">En cours d'acquisition</span>
+          </header>
+          <div class="cp-reals">
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Création d&#39;un réseau LAN</h5><div class="cp-tags"><span class="cp-tag">1.1</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>J&#39;ai relié plusieurs ordinateurs en réseau local, donné une adresse IP à chaque poste et configuré les postes pour qu&#39;ils communiquent.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>Pour adresser chaque poste, il faut d&#39;abord savoir quelles machines composent le réseau. C&#39;est un premier recensement des ressources.</p>
+              <a class="cp-go" href="#proj-lan"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Ma première page web</h5><div class="cp-tags"><span class="cp-tag">1.2</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>J&#39;ai écrit ma première page à la main en HTML, puis je l&#39;ai mise en forme en CSS.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>HTML et CSS sont des standards du W3C. Les respecter permet à la page de s&#39;afficher correctement sur tous les navigateurs.</p>
+              <a class="cp-go" href="#proj-page-web"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Portfolio avec une IA</h5><div class="cp-tags"><span class="cp-tag">1.5</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>Le code du portfolio est versionné sur GitHub : chaque modification est enregistrée dans l&#39;historique.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>L&#39;historique Git sert de sauvegarde. Si une modification casse le site, on revient à la version précédente.</p>
+              <a class="cp-go" href="#proj-portfolio"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <p class="cp-gap"><b data-i18n="cp.gap">À consolider</b> Je n&#39;ai pas encore fait l&#39;inventaire complet d&#39;un parc. Les droits d&#39;accès (1.3), la continuité de service (1.4) et les règles d&#39;utilisation (1.6) restent à travailler. GLPI est installé et pourra servir à l&#39;inventaire.</p>
+          <nav class="cp-nav">
+            <button type="button" class="cp-step cp-next" data-to="2"><span data-i18n="cp.next">Compétence suivante</span> <span aria-hidden="true">→</span></button>
+          </nav>
+        </div>
+        <div class="cp-panel" role="tabpanel" id="cp-p2" aria-labelledby="cp-tab-2" tabindex="0" style="--tone:var(--tb2)">
+          <header class="cp-top">
+            <span class="cp-big" aria-hidden="true">2</span>
+            <div class="cp-ti"><p class="cp-kick"><span data-i18n="cp.comp">Compétence</span> 2 · <span>0 / 3</span> <span data-i18n="cp.subs">sous-compétences mobilisées</span></p><h4>Répondre aux incidents et aux demandes d&#39;assistance et d&#39;évolution</h4></div>
+            <span class="status st-badge st-todo" data-i18n="st.todo">À développer</span>
+          </header>
+          <div class="cp-reals">
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Gérer un parc avec GLPI</h5><div class="cp-tags"><span class="cp-tag cp-tag-soft" data-i18n="cp.first">Première approche</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>Pendant l&#39;installation, la connexion à la base de données échouait. Avec de l&#39;aide, j&#39;ai trouvé la cause : GLPI tourne dans un conteneur, donc le serveur de base n&#39;est pas « localhost » mais le conteneur « db ».</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>J&#39;ai diagnostiqué et résolu un incident technique. Mais c&#39;était sur mon propre poste, pas une demande d&#39;utilisateur suivie dans un outil de tickets. C&#39;est une première approche, pas encore la compétence.</p>
+              <a class="cp-go" href="#proj-glpi"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <p class="cp-gap"><b data-i18n="cp.gap">À consolider</b> Aucune de mes réalisations ne traite encore de vraies demandes : les enregistrer, les suivre et y répondre (2.1 à 2.3). Les tickets de GLPI sont l&#39;outil prévu pour ça.</p>
+          <nav class="cp-nav">
+            <button type="button" class="cp-step" data-to="1"><span aria-hidden="true">←</span> <span data-i18n="cp.prev">Compétence précédente</span></button>
+            <button type="button" class="cp-step cp-next" data-to="3"><span data-i18n="cp.next">Compétence suivante</span> <span aria-hidden="true">→</span></button>
+          </nav>
+        </div>
+        <div class="cp-panel" role="tabpanel" id="cp-p3" aria-labelledby="cp-tab-3" tabindex="0" style="--tone:var(--tb3)">
+          <header class="cp-top">
+            <span class="cp-big" aria-hidden="true">3</span>
+            <div class="cp-ti"><p class="cp-kick"><span data-i18n="cp.comp">Compétence</span> 3 · <span>1 / 3</span> <span data-i18n="cp.subs">sous-compétences mobilisées</span></p><h4>Développer la présence en ligne de l&#39;organisation</h4></div>
+            <span class="status st-badge st-ok" data-i18n="st.ok">Travaillée</span>
+          </header>
+          <div class="cp-reals">
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Portfolio avec une IA</h5><div class="cp-tags"><span class="cp-tag">3.3</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>J&#39;ai conçu ce portfolio avec une IA et je l&#39;ai mis en ligne. Ma veille est tenue dans un Google Sheet, et chaque lundi les nouveaux articles s&#39;affichent sur la planète du site.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>Le site évolue à partir de données tenues à jour ailleurs, dans le Google Sheet de veille. C&#39;est ce que demande la sous-compétence 3.3.</p>
+              <a class="cp-go" href="#proj-portfolio"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <p class="cp-gap"><b data-i18n="cp.gap">À consolider</b> Le référencement et la mesure de visibilité (3.2) ne sont pas faits. Le site valorise mon image, pas encore celle d&#39;une organisation (3.1).</p>
+          <nav class="cp-nav">
+            <button type="button" class="cp-step" data-to="2"><span aria-hidden="true">←</span> <span data-i18n="cp.prev">Compétence précédente</span></button>
+            <button type="button" class="cp-step cp-next" data-to="4"><span data-i18n="cp.next">Compétence suivante</span> <span aria-hidden="true">→</span></button>
+          </nav>
+        </div>
+        <div class="cp-panel" role="tabpanel" id="cp-p4" aria-labelledby="cp-tab-4" tabindex="0" style="--tone:var(--tb4)">
+          <header class="cp-top">
+            <span class="cp-big" aria-hidden="true">4</span>
+            <div class="cp-ti"><p class="cp-kick"><span data-i18n="cp.comp">Compétence</span> 4 · <span>1 / 3</span> <span data-i18n="cp.subs">sous-compétences mobilisées</span></p><h4>Travailler en mode projet</h4></div>
+            <span class="status st-badge st-wip" data-i18n="st.wip">En cours d'acquisition</span>
+          </header>
+          <div class="cp-reals">
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>LevelLife</h5><div class="cp-tags"><span class="cp-tag">4.1</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>J&#39;ai rédigé le cahier des charges : fonctionnalités (quêtes, XP, niveaux, bonus quotidien, comptes), technologies et contraintes (outils gratuits, code que je peux expliquer). Le code a été écrit avec une IA, et un journal du projet note qui a fait quoi.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>Fixer les objectifs et les règles du projet avant de coder, c&#39;est analyser ses objectifs et ses modalités d&#39;organisation.</p>
+              <a class="cp-go" href="#proj-levellife"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <p class="cp-gap"><b data-i18n="cp.gap">À consolider</b> La planification dans le temps (4.2) et le suivi avec des indicateurs (4.3) restent à faire. LevelLife n&#39;est pas encore mis en ligne.</p>
+          <nav class="cp-nav">
+            <button type="button" class="cp-step" data-to="3"><span aria-hidden="true">←</span> <span data-i18n="cp.prev">Compétence précédente</span></button>
+            <button type="button" class="cp-step cp-next" data-to="5"><span data-i18n="cp.next">Compétence suivante</span> <span aria-hidden="true">→</span></button>
+          </nav>
+        </div>
+        <div class="cp-panel" role="tabpanel" id="cp-p5" aria-labelledby="cp-tab-5" tabindex="0" style="--tone:var(--tb5)">
+          <header class="cp-top">
+            <span class="cp-big" aria-hidden="true">5</span>
+            <div class="cp-ti"><p class="cp-kick"><span data-i18n="cp.comp">Compétence</span> 5 · <span>2 / 3</span> <span data-i18n="cp.subs">sous-compétences mobilisées</span></p><h4>Mettre à disposition des utilisateurs un service informatique</h4></div>
+            <span class="status st-badge st-wip" data-i18n="st.wip">En cours d'acquisition</span>
+          </header>
+          <div class="cp-reals">
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Gérer un parc avec GLPI</h5><div class="cp-tags"><span class="cp-tag">5.2</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>J&#39;ai lancé GLPI et sa base MariaDB dans des conteneurs Docker, puis terminé l&#39;installation jusqu&#39;à la connexion à l&#39;application.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>Rendre un outil accessible et fonctionnel sur un serveur, c&#39;est déployer un service.</p>
+              <a class="cp-go" href="#proj-glpi"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Portfolio avec une IA</h5><div class="cp-tags"><span class="cp-tag">5.2</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>J&#39;ai publié le portfolio : il est accessible en ligne par un lien.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>Un site ouvert aux visiteurs est un service mis à leur disposition.</p>
+              <a class="cp-go" href="#proj-portfolio"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Une IA locale qui garde un secret</h5><div class="cp-tags"><span class="cp-tag">5.1</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>J&#39;ai lancé mon serveur de chat puis je l&#39;ai attaqué avec des messages pièges (jeu de rôle, fausse autorité, texte codé) pour voir s&#39;il révélait le secret. J&#39;ai noté ce qui tenait et ce qui cédait : le secret n&#39;a pas fuité, mais l&#39;IA repassait parfois à l&#39;anglais.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>Vérifier qu&#39;un service se comporte comme prévu avant de le confier à des utilisateurs, c&#39;est le tester.</p>
+              <a class="cp-go" href="#proj-ia-locale"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <p class="cp-gap"><b data-i18n="cp.gap">À consolider</b> Je n&#39;ai pas encore accompagné d&#39;utilisateurs, par exemple avec une notice ou une prise en main (5.3).</p>
+          <nav class="cp-nav">
+            <button type="button" class="cp-step" data-to="4"><span aria-hidden="true">←</span> <span data-i18n="cp.prev">Compétence précédente</span></button>
+            <button type="button" class="cp-step cp-next" data-to="6"><span data-i18n="cp.next">Compétence suivante</span> <span aria-hidden="true">→</span></button>
+          </nav>
+        </div>
+        <div class="cp-panel" role="tabpanel" id="cp-p6" aria-labelledby="cp-tab-6" tabindex="0" style="--tone:var(--tb6)">
+          <header class="cp-top">
+            <span class="cp-big" aria-hidden="true">6</span>
+            <div class="cp-ti"><p class="cp-kick"><span data-i18n="cp.comp">Compétence</span> 6 · <span>4 / 4</span> <span data-i18n="cp.subs">sous-compétences mobilisées</span></p><h4>Organiser son développement professionnel</h4></div>
+            <span class="status st-badge st-ok" data-i18n="st.ok">Travaillée</span>
+          </header>
+          <div class="cp-reals">
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Veille technologique du portfolio</h5><div class="cp-tags"><span class="cp-tag">6.2</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>Je tiens ma veille dans un Google Sheet sur trois thèmes : IA, cybersécurité et dev/infra. Chaque lundi, les nouveaux articles s&#39;ajoutent à la planète de mon portfolio, résumés en quatre langues.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>Choisir ses thèmes, trier l&#39;information et la publier régulièrement, c&#39;est mettre en œuvre une stratégie de veille.</p>
+              <a class="cp-go" href="#veille"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Portfolio avec une IA</h5><div class="cp-tags"><span class="cp-tag">6.1</span><span class="cp-tag">6.3</span><span class="cp-tag">6.4</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>Ce portfolio présente mon parcours, mes réalisations et un contact pour un stage ou une alternance.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>Il construit mon identité professionnelle en ligne (6.3) et sert ma recherche d&#39;alternance (6.4). Le construire avec une IA m&#39;a aussi servi d&#39;environnement d&#39;apprentissage (6.1).</p>
+              <a class="cp-go" href="#proj-portfolio"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Une IA locale qui garde un secret</h5><div class="cp-tags"><span class="cp-tag">6.1</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>J&#39;ai installé Ollama et un modèle d&#39;IA sur mon PC pour expérimenter en local.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>Monter mes propres outils pour apprendre en pratiquant, c&#39;est mettre en place mon environnement d&#39;apprentissage.</p>
+              <a class="cp-go" href="#proj-ia-locale"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="cp-real">
+              <div class="cp-rtop"><h5>Ma première page web</h5><div class="cp-tags"><span class="cp-tag">6.1</span></div></div>
+              <p class="cp-lab" data-i18n="cp.did">Ce que j'ai fait</p>
+              <p>J&#39;ai appris HTML et CSS en écrivant ma première page.</p>
+              <p class="cp-lab" data-i18n="cp.why">Lien avec la compétence</p>
+              <p>C&#39;est le point de départ de mon environnement d&#39;apprentissage en développement web.</p>
+              <a class="cp-go" href="#proj-page-web"><span data-i18n="cp.go">Voir la réalisation</span> <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <nav class="cp-nav">
+            <button type="button" class="cp-step" data-to="5"><span aria-hidden="true">←</span> <span data-i18n="cp.prev">Compétence précédente</span></button>
+          </nav>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2402,54 +2698,54 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outli
     <div class="wrap">
       <h2 data-i18n="nav.projects">Projets</h2>
       <div class="projects">
-        <article class="card project">
+        <article class="card project" id="proj-levellife" tabindex="-1">
           <div class="ico" aria-hidden="true">XP</div>
           <span class="status pr-status" data-i18n="sk.status">En cours</span>
           <h3 data-i18n="pr4.t">LevelLife, mes tâches en quêtes</h3>
           <p data-i18n="pr4.d">Application web qui transforme les tâches du quotidien en quêtes de jeu vidéo : XP, niveaux, bonus quotidien et un compte par utilisateur. C'est ma 2e réalisation pour l'épreuve E6.</p>
           <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <b data-i18n="pr4.u">HTML, CSS, JavaScript, Supabase, SQL</b></p>
         </article>
-        <article class="card project">
+        <article class="card project" id="proj-glpi" tabindex="-1">
           <div class="ico" aria-hidden="true">GLPI</div>
           <h3 data-i18n="pr5.t">Gérer un parc avec GLPI</h3>
           <p data-i18n="pr5.d">Installation de GLPI dans des conteneurs Docker, puis connexion à sa base de données MariaDB pour suivre le parc informatique.</p>
           <a class="pr-link" href="https://www.reussirmonbtssio.com/tp/gerer-parc-glpi" target="_blank" rel="noopener"><span data-i18n="pr.tp">Voir la fiche du TP</span> <span aria-hidden="true">↗</span></a>
           <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <b data-i18n="pr5.u">Docker, GLPI, MariaDB</b></p>
         </article>
-        <article class="card project">
+        <article class="card project" id="proj-ia-locale" tabindex="-1">
           <div class="ico" aria-hidden="true">LLM</div>
           <h3 data-i18n="pr6.t">Une IA locale qui garde un secret</h3>
           <p data-i18n="pr6.d">Serveur Python relié à une IA installée sur mon PC (Ollama). Elle garde un secret sauf avec le bon mot de passe. J'ai ensuite essayé de la piéger par injection de prompt et renforcé ses défenses.</p>
           <a class="pr-link" href="https://www.reussirmonbtssio.com/tp/injection-de-prompt" target="_blank" rel="noopener"><span data-i18n="pr.tp">Voir la fiche du TP</span> <span aria-hidden="true">↗</span></a>
           <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <b data-i18n="pr6.u">Python, Ollama, sécurité des IA</b></p>
         </article>
-        <article class="card project">
+        <article class="card project" id="proj-jardin" tabindex="-1">
           <div class="ico" aria-hidden="true">3D</div>
           <h3 data-i18n="pr7.t">Un jardin 3D né d'un inventaire</h3>
           <p data-i18n="pr7.d">À partir d'un inventaire de pièces en JSON, la page calcule les fleurs que je peux construire et les pièces qui manquent, puis les plante dans un jardin 3D avec un mode jour et nuit.</p>
           <a class="pr-link" href="https://www.reussirmonbtssio.com/tp/brickgarden-jardin-3d" target="_blank" rel="noopener"><span data-i18n="pr.tp">Voir la fiche du TP</span> <span aria-hidden="true">↗</span></a>
           <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <b data-i18n="pr7.u">JavaScript, JSON, Three.js</b></p>
         </article>
-        <article class="card project">
+        <article class="card project" id="proj-ia-vision" tabindex="-1">
           <div class="ico" aria-hidden="true">{ }</div>
           <h3 data-i18n="pr8.t">L'IA voit-elle vraiment ?</h3>
           <p data-i18n="pr8.d">Une IA de vision a compté des pièces de briques sur une photo. J'ai vérifié son inventaire en recomptant à la main et corrigé ses erreurs, pour arriver à 202 pièces en JSON.</p>
           <a class="pr-link" href="https://www.reussirmonbtssio.com/tp/ia-vision-fleurs" target="_blank" rel="noopener"><span data-i18n="pr.tp">Voir la fiche du TP</span> <span aria-hidden="true">↗</span></a>
           <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <b data-i18n="pr8.u">IA de vision, JSON, vérification</b></p>
         </article>
-        <article class="card project">
+        <article class="card project" id="proj-page-web" tabindex="-1">
           <div class="ico" aria-hidden="true">&lt;/&gt;</div>
           <h3 data-i18n="pr1.t">Ma première page web</h3>
           <p data-i18n="pr1.d">Création de ma toute première page web, de la structure du contenu jusqu'à sa mise en forme.</p>
           <p class="uses"><span data-i18n="pr.uses">Compétences :</span> HTML, CSS</p>
         </article>
-        <article class="card project">
+        <article class="card project" id="proj-lan" tabindex="-1">
           <div class="ico" aria-hidden="true">LAN</div>
           <h3 data-i18n="pr2.t">Création d'un réseau LAN</h3>
           <p data-i18n="pr2.d">Mise en place d'un réseau local qui relie plusieurs ordinateurs pour qu'ils communiquent entre eux.</p>
           <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <span data-i18n="pr2.u">réseau local, adressage IP, configuration des postes</span></p>
         </article>
-        <article class="card project">
+        <article class="card project" id="proj-portfolio" tabindex="-1">
           <div class="ico" aria-hidden="true">IA</div>
           <h3 data-i18n="pr3.t">Portfolio avec une IA</h3>
           <p data-i18n="pr3.d">Conception de ce portfolio en travaillant avec une IA, de la mise en page jusqu'aux animations 3D.</p>
@@ -5817,6 +6113,60 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outli
 })();
 </script>
 
+<!-- ============ SCRIPT : fiches des compétences (onglets, clavier, liens) ============ -->
+<script>
+(function () {
+  var box = document.getElementById("cp"); if (!box) return;           /* pas de fiches : rien à faire */
+  box.classList.add("js");                                             /* active le mode onglets */
+  var tabs = [].slice.call(box.querySelectorAll(".cp-tab"));           /* les 6 onglets */
+  var panels = [].slice.call(box.querySelectorAll(".cp-panel"));       /* les 6 fiches */
+  function show(n, focus) {                                            /* affiche la fiche n (1 à 6) */
+    tabs.forEach(function (t, i) {                                     /* pour chaque onglet */
+      var on = i === n - 1;                                            /* est-ce celui demandé ? */
+      t.setAttribute("aria-selected", on ? "true" : "false");          /* état pour les lecteurs d'écran */
+      t.tabIndex = on ? 0 : -1;                                        /* seul l'onglet actif reçoit Tab */
+      panels[i].hidden = !on;                                          /* une seule fiche visible */
+      panels[i].classList.toggle("in", on);                            /* relance l'animation d'apparition */
+    });
+    if (focus) tabs[n - 1].focus();                                    /* garde le focus sur l'onglet */
+  }
+  tabs.forEach(function (t, i) {                                       /* clic et clavier sur les onglets */
+    t.addEventListener("click", function () { show(i + 1); });         /* clic : ouvre la fiche */
+    t.addEventListener("keydown", function (e) {                       /* flèches, Début, Fin */
+      var n = i + 1;                                                   /* onglet courant */
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") n = n % 6 + 1;          /* suivant (boucle) */
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (n + 4) % 6 + 1;  /* précédent (boucle) */
+      else if (e.key === "Home") n = 1; else if (e.key === "End") n = 6;           /* premier / dernier */
+      else return;                                                     /* autre touche : rien */
+      e.preventDefault(); show(n, true);                               /* change d'onglet */
+    });
+  });
+  [].forEach.call(box.querySelectorAll(".cp-step"), function (b) {     /* boutons précédent / suivant */
+    b.addEventListener("click", function () {
+      show(+b.getAttribute("data-to"));                                /* ouvre la fiche voisine */
+      box.querySelector(".cp-tabs").scrollIntoView({ behavior: "smooth", block: "start" });   /* remonte aux onglets */
+    });
+  });
+  [].forEach.call(document.querySelectorAll(".tb-more"), function (b) {   /* boutons « Voir la fiche » du tableau */
+    b.addEventListener("click", function () {
+      show(+b.getAttribute("data-cp"));                                /* ouvre la bonne fiche */
+      box.scrollIntoView({ behavior: "smooth", block: "start" });      /* et descend jusqu'à elle */
+    });
+  });
+  [].forEach.call(document.querySelectorAll(".cp-go, .tb-go"), function (a) {   /* liens vers une réalisation */
+    a.addEventListener("click", function (e) {
+      var el = document.getElementById(a.getAttribute("href").slice(1));   /* la carte ou la section visée */
+      if (!el) return;                                                 /* cible absente : lien normal */
+      e.preventDefault();                                              /* on gère le défilement nous-mêmes */
+      el.scrollIntoView({ behavior: "smooth", block: "center" });      /* défile jusqu'à la réalisation */
+      el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");   /* halo, relancé à chaque clic */
+      setTimeout(function () { try { el.focus({ preventScroll: true }); } catch (x) {} }, 600);   /* focus pour le clavier */
+    });
+  });
+  show(1);                                                             /* ouverture sur la compétence 1 */
+})();
+</script>
+
 <!-- ============ SCRIPT : couverture du tableau de compétences ============ -->
 <script>
 (function () {
@@ -5833,7 +6183,7 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outli
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) return;   /* sans animation : tout reste visible */
-  var els = document.querySelectorAll("main section:not(.hero) h2, .section-hint, .about-card, .cv-btn, .skill, .tb-wrap, .project, .contact-card, .vt-card, .timeline h3, .vy-lead, footer .wrap");
+  var els = document.querySelectorAll("main section:not(.hero) h2, .section-hint, .about-card, .cv-btn, .skill, .tb-wrap, .cp-tabs, .project, .contact-card, .vt-card, .timeline h3, .vy-lead, footer .wrap");
   /* Cascade : dans une même grille, chaque carte arrive un peu après la précédente */
   [].forEach.call(els, function (el) {
     var sib = el.parentElement ? [].filter.call(el.parentElement.children, function (c) { return c.matches(".skill, .project, .contact-card, .vt-card, .tl-item"); }) : [];
