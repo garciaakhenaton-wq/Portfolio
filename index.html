@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GARCIA Akhenaton – Portfolio BTS SIO SLAM</title>
-<meta name="claude:search" content="Portfolio d'un étudiant en BTS SIO SLAM, sur un thème spatial en 3D avec un vaisseau et une Terre. On y trouve un parcours, un tableau de synthèse des compétences du bloc 1, des projets, une veille technologique à explorer depuis la Terre et un contact. Style sombre rouge, orange et violet, en quatre langues.">
+<meta name="claude:search" content="Portfolio d'un étudiant en BTS SIO SLAM, sur un thème spatial en 3D avec un vaisseau et une Terre. On y trouve un parcours, un tableau de synthèse des compétences du bloc 1, des projets (LevelLife, GLPI, IA locale, jardin 3D), une veille technologique à explorer depuis la Terre et un contact. Style sombre rouge, orange et violet, en quatre langues.">
 <!-- Polices : Unbounded (titres, large et futuriste), Space Grotesk (texte), JetBrains Mono (code) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -307,7 +307,11 @@ h2::before {
 /* Ligne « Compétences : … » en bas de chaque carte */
 .project { display: flex; flex-direction: column; }
 .project .uses { margin: auto 0 0; padding-top: 0.9rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.8rem; color: var(--blue); }
-.project .uses span { color: var(--pink); }
+.project .uses b { font-weight: 400; color: var(--blue); }   /* liste des technologies en bleu */
+.project .uses span[data-i18n="pr.uses"] { color: var(--pink); }   /* le mot « Compétences : » en orange */
+.pr-status { --tone: #ffb02e; margin: -0.2rem 0 0.7rem; }   /* badge « En cours » doré sous le pictogramme */
+.pr-link { align-self: flex-start; margin: -0.3rem 0 1rem; font-size: 0.85rem; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--pink); padding-bottom: 1px; transition: color 0.2s ease; }   /* lien discret souligné en orange */
+.pr-link:hover, .pr-link:focus-visible { color: var(--pink); }   /* le lien s'allume au survol */
 
 /* --- Veille technologique --- */
 .vt-lead { margin-top: -1.2rem; max-width: 70ch; }
@@ -768,6 +772,7 @@ footer { color: var(--muted); padding: 2rem 0 2.5rem; border-top: 1px solid var(
 :root[data-theme="light"] .side-nav a[aria-current="true"] .label { color: var(--red); background: #fff; }
 :root[data-theme="light"] .skill-ico { color: var(--text); }
 :root[data-theme="light"] .skill:nth-child(3) { --tone: #c27a12; }
+:root[data-theme="light"] .pr-status { --tone: #a8650c; }   /* badge « En cours » lisible sur fond clair */
 
 /* =========================================================
    8. RESPONSIVE ET ACCESSIBILITÉ
@@ -1745,6 +1750,22 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outli
  "tb.yes": {"fr": "Oui", "en": "Yes", "ja": "はい", "zh": "是"},
  "tb.legend": {"fr": "compétence mobilisée dans la réalisation", "en": "skill used in the project", "ja": "制作で使ったスキル", "zh": "该项目中运用的能力"},
  "tb.note": {"fr": "intitulés officiels du référentiel BTS SIO (bloc 1).", "en": "official BTS SIO wording (block 1, in French).", "ja": "BTS SIO 公式の項目名（ブロック1、フランス語）。", "zh": "BTS SIO 官方条目名称（第1模块，法语）。"},
+ "pr.tp": {"fr": "Voir la fiche du TP", "en": "See the lab sheet", "ja": "実習シートを見る", "zh": "查看实训说明"},
+ "pr4.t": {"fr": "LevelLife, mes tâches en quêtes", "en": "LevelLife, my tasks as quests", "ja": "LevelLife：タスクをクエストに", "zh": "LevelLife：把任务变成任务关卡"},
+ "pr4.d": {"fr": "Application web qui transforme les tâches du quotidien en quêtes de jeu vidéo : XP, niveaux, bonus quotidien et un compte par utilisateur. C'est ma 2e réalisation pour l'épreuve E6.", "en": "A web app that turns everyday tasks into video game quests: XP, levels, a daily bonus and one account per user. It is my second project for the E6 exam.", "ja": "日々のタスクをゲームのクエストに変えるWebアプリ。XP、レベル、デイリーボーナス、ユーザーごとのアカウントがあります。E6試験の2つ目の制作です。", "zh": "把日常任务变成电子游戏任务的网页应用：经验值、等级、每日奖励，每个用户有自己的账号。这是我为E6考试做的第二个项目。"},
+ "pr4.u": {"fr": "HTML, CSS, JavaScript, Supabase, SQL", "en": "HTML, CSS, JavaScript, Supabase, SQL", "ja": "HTML、CSS、JavaScript、Supabase、SQL", "zh": "HTML、CSS、JavaScript、Supabase、SQL"},
+ "pr5.t": {"fr": "Gérer un parc avec GLPI", "en": "Managing IT assets with GLPI", "ja": "GLPIでIT資産を管理", "zh": "用GLPI管理IT资产"},
+ "pr5.d": {"fr": "Installation de GLPI dans des conteneurs Docker, puis connexion à sa base de données MariaDB pour suivre le parc informatique.", "en": "Installing GLPI in Docker containers, then connecting it to its MariaDB database to track IT equipment.", "ja": "DockerコンテナにGLPIをインストールし、MariaDBデータベースに接続してIT機器を管理。", "zh": "在Docker容器中安装GLPI，再连接它的MariaDB数据库，用来管理IT设备。"},
+ "pr5.u": {"fr": "Docker, GLPI, MariaDB", "en": "Docker, GLPI, MariaDB", "ja": "Docker、GLPI、MariaDB", "zh": "Docker、GLPI、MariaDB"},
+ "pr6.t": {"fr": "Une IA locale qui garde un secret", "en": "A local AI that keeps a secret", "ja": "秘密を守るローカルAI", "zh": "会保守秘密的本地AI"},
+ "pr6.d": {"fr": "Serveur Python relié à une IA installée sur mon PC (Ollama). Elle garde un secret sauf avec le bon mot de passe. J'ai ensuite essayé de la piéger par injection de prompt et renforcé ses défenses.", "en": "A Python server connected to an AI running on my PC (Ollama). It keeps a secret unless you give the right password. I then tried to trick it with prompt injection and hardened its defences.", "ja": "自分のPCで動くAI（Ollama）につないだPythonサーバー。正しいパスワードがなければ秘密を明かしません。その後プロンプトインジェクションで攻撃し、防御を強化しました。", "zh": "连接到我电脑上本地AI（Ollama）的Python服务器。没有正确密码它就不会说出秘密。之后我尝试用提示词注入骗它，并加强了防护。"},
+ "pr6.u": {"fr": "Python, Ollama, sécurité des IA", "en": "Python, Ollama, AI security", "ja": "Python、Ollama、AIセキュリティ", "zh": "Python、Ollama、AI安全"},
+ "pr7.t": {"fr": "Un jardin 3D né d'un inventaire", "en": "A 3D garden built from an inventory", "ja": "在庫リストから生まれた3Dの庭", "zh": "由清单生成的3D花园"},
+ "pr7.d": {"fr": "À partir d'un inventaire de pièces en JSON, la page calcule les fleurs que je peux construire et les pièces qui manquent, puis les plante dans un jardin 3D avec un mode jour et nuit.", "en": "From a JSON parts inventory, the page works out which flowers I can build and which parts are missing, then plants them in a 3D garden with day and night modes.", "ja": "JSONの部品在庫から、作れる花と足りない部品を計算し、昼と夜のモードがある3Dの庭に植えるページ。", "zh": "页面根据JSON零件清单算出能拼出哪些花、还缺哪些零件，然后把花种进有白天和夜晚模式的3D花园。"},
+ "pr7.u": {"fr": "JavaScript, JSON, Three.js", "en": "JavaScript, JSON, Three.js", "ja": "JavaScript、JSON、Three.js", "zh": "JavaScript、JSON、Three.js"},
+ "pr8.t": {"fr": "L'IA voit-elle vraiment ?", "en": "Does AI really see?", "ja": "AIは本当に見えている？", "zh": "AI真的看得见吗？"},
+ "pr8.d": {"fr": "Une IA de vision a compté des pièces de briques sur une photo. J'ai vérifié son inventaire en recomptant à la main et corrigé ses erreurs, pour arriver à 202 pièces en JSON.", "en": "A vision AI counted brick parts in a photo. I checked its inventory by counting by hand and fixed its mistakes, ending with 202 parts in JSON.", "ja": "画像認識AIが写真のブロック部品を数えました。手で数え直してAIの在庫を確認し、間違いを直して、JSONで202個にまとめました。", "zh": "视觉AI数了照片里的积木零件。我亲手重新数了一遍来核对，改正了它的错误，最后得到JSON格式的202个零件。"},
+ "pr8.u": {"fr": "IA de vision, JSON, vérification", "en": "Vision AI, JSON, checking", "ja": "画像認識AI、JSON、検証", "zh": "视觉AI、JSON、核对"},
  "pr.uses": {
   "fr": "Compétences :",
   "en": "Skills:",
@@ -2381,6 +2402,41 @@ button:focus-visible, .btn:focus-visible { outline: 2px solid var(--pink); outli
     <div class="wrap">
       <h2 data-i18n="nav.projects">Projets</h2>
       <div class="projects">
+        <article class="card project">
+          <div class="ico" aria-hidden="true">XP</div>
+          <span class="status pr-status" data-i18n="sk.status">En cours</span>
+          <h3 data-i18n="pr4.t">LevelLife, mes tâches en quêtes</h3>
+          <p data-i18n="pr4.d">Application web qui transforme les tâches du quotidien en quêtes de jeu vidéo : XP, niveaux, bonus quotidien et un compte par utilisateur. C'est ma 2e réalisation pour l'épreuve E6.</p>
+          <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <b data-i18n="pr4.u">HTML, CSS, JavaScript, Supabase, SQL</b></p>
+        </article>
+        <article class="card project">
+          <div class="ico" aria-hidden="true">GLPI</div>
+          <h3 data-i18n="pr5.t">Gérer un parc avec GLPI</h3>
+          <p data-i18n="pr5.d">Installation de GLPI dans des conteneurs Docker, puis connexion à sa base de données MariaDB pour suivre le parc informatique.</p>
+          <a class="pr-link" href="https://www.reussirmonbtssio.com/tp/gerer-parc-glpi" target="_blank" rel="noopener"><span data-i18n="pr.tp">Voir la fiche du TP</span> <span aria-hidden="true">↗</span></a>
+          <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <b data-i18n="pr5.u">Docker, GLPI, MariaDB</b></p>
+        </article>
+        <article class="card project">
+          <div class="ico" aria-hidden="true">LLM</div>
+          <h3 data-i18n="pr6.t">Une IA locale qui garde un secret</h3>
+          <p data-i18n="pr6.d">Serveur Python relié à une IA installée sur mon PC (Ollama). Elle garde un secret sauf avec le bon mot de passe. J'ai ensuite essayé de la piéger par injection de prompt et renforcé ses défenses.</p>
+          <a class="pr-link" href="https://www.reussirmonbtssio.com/tp/injection-de-prompt" target="_blank" rel="noopener"><span data-i18n="pr.tp">Voir la fiche du TP</span> <span aria-hidden="true">↗</span></a>
+          <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <b data-i18n="pr6.u">Python, Ollama, sécurité des IA</b></p>
+        </article>
+        <article class="card project">
+          <div class="ico" aria-hidden="true">3D</div>
+          <h3 data-i18n="pr7.t">Un jardin 3D né d'un inventaire</h3>
+          <p data-i18n="pr7.d">À partir d'un inventaire de pièces en JSON, la page calcule les fleurs que je peux construire et les pièces qui manquent, puis les plante dans un jardin 3D avec un mode jour et nuit.</p>
+          <a class="pr-link" href="https://www.reussirmonbtssio.com/tp/brickgarden-jardin-3d" target="_blank" rel="noopener"><span data-i18n="pr.tp">Voir la fiche du TP</span> <span aria-hidden="true">↗</span></a>
+          <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <b data-i18n="pr7.u">JavaScript, JSON, Three.js</b></p>
+        </article>
+        <article class="card project">
+          <div class="ico" aria-hidden="true">{ }</div>
+          <h3 data-i18n="pr8.t">L'IA voit-elle vraiment ?</h3>
+          <p data-i18n="pr8.d">Une IA de vision a compté des pièces de briques sur une photo. J'ai vérifié son inventaire en recomptant à la main et corrigé ses erreurs, pour arriver à 202 pièces en JSON.</p>
+          <a class="pr-link" href="https://www.reussirmonbtssio.com/tp/ia-vision-fleurs" target="_blank" rel="noopener"><span data-i18n="pr.tp">Voir la fiche du TP</span> <span aria-hidden="true">↗</span></a>
+          <p class="uses"><span data-i18n="pr.uses">Compétences :</span> <b data-i18n="pr8.u">IA de vision, JSON, vérification</b></p>
+        </article>
         <article class="card project">
           <div class="ico" aria-hidden="true">&lt;/&gt;</div>
           <h3 data-i18n="pr1.t">Ma première page web</h3>
