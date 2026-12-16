@@ -1,0 +1,147 @@
+{
+ "updated": "2026-12-16",
+ "sujet": "ram",
+ "source": "Veille E5 : sources vérifiées une à une",
+ "articles": [
+  {
+   "id": "ram-idc-2026-12-02",
+   "date": "2026-12-02",
+   "source": "IDC",
+   "lang": "en",
+   "nature": "mixte",
+   "title": "Smartphones and PCs Forecast to Drop by Double Digits in 2027 as Memory Crisis Deepens",
+   "url": "https://www.idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027/",
+   "summary": {
+    "fr": "Le cabinet d'études IDC prévoit que les ventes mondiales de PC baisseront de 13,9 % en 2026 (255 millions) puis de 11,2 % en 2027 (227 millions). Constaté : au 2e trimestre 2026, le prix moyen de la DRAM a augmenté de 47 % et celui de la NAND de 63 %. Selon IDC, les contrats pluriannuels et les commandes liées à l'IA occupent environ la moitié de la capacité de production."
+   },
+   "analyse": {
+    "fr": "La mémoire devient un poste de coût majeur pour les fabricants. IDC prévoit un prix moyen des PC en hausse de 34,8 % au 4e trimestre 2026 et de 15,7 % en 2027. IDC cite aussi l'inflation dans les pays émergents et la hausse du prix de l'énergie : l'IA n'est pas la seule cause."
+   },
+   "retenir": {
+    "fr": "Renouveler un parc informatique en 2027 coûtera plus cher. IDC ne prévoit pas de retour à la normale avant le second semestre 2028 : c'est une prévision."
+   },
+   "topic": "ram",
+   "time": ""
+  },
+  {
+   "id": "ram-tf-2026-12-01",
+   "date": "2026-12-01",
+   "source": "TrendForce",
+   "lang": "en",
+   "nature": "mixte",
+   "title": "Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, Driven by Additional Orders from North American CSPs",
+   "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+   "summary": {
+    "fr": "Au 3e trimestre 2026, le chiffre d'affaires mondial de la DRAM a dépassé 192,6 milliards de dollars, soit +24,5 % en un trimestre. Samsung reste 1er avec 37,8 % du marché, devant SK hynix (28,7 %) et Micron (20,6 %). La hausse vient surtout des prix contractuels et des commandes de barrettes pour serveurs (RDIMM) des grands clouds nord-américains."
+   },
+   "analyse": {
+    "fr": "Trois entreprises font environ 87 % du chiffre d'affaires : quand elles réorientent leur production, tout le marché le ressent. TrendForce prévoit encore +10 à 15 % sur la DRAM classique au 4e trimestre, mais près de la moitié des achats sont plafonnés par des contrats long terme."
+   },
+   "retenir": {
+    "fr": "Le marché de la RAM est un oligopole. Les prix contractuels, négociés par les gros acheteurs, annoncent la tendance avant les prix en magasin."
+   },
+   "topic": "ram",
+   "time": ""
+  },
+  {
+   "id": "ram-etnews-2026-12-08",
+   "date": "2026-12-08",
+   "source": "ETNews",
+   "lang": "en",
+   "nature": "faits",
+   "title": "Samsung raises DRAM prices by 20% in Q4 as AI infrastructure demand holds firm",
+   "url": "https://en.etnews.com/20261208200004",
+   "summary": {
+    "fr": "Selon le quotidien coréen ETNews, Samsung a relevé ses prix DRAM d'environ 20 % au 4e trimestre 2026. D'après le même journal, il y avait déjà eu environ +100 % au 1er trimestre, +30 % au 2e et +20 % au 3e. Les hausses les plus fortes touchent la HBM et la DRAM pour serveurs. Samsung refuse de communiquer ses prix."
+   },
+   "analyse": {
+    "fr": "Les hausses ralentissent, mais elles s'additionnent et les prix atteignent des records. Les fabricants de PC et de smartphones paient leur mémoire beaucoup plus cher. L'article note aussi que la DDR4 grand public montre des signes de baisse."
+   },
+   "retenir": {
+    "fr": "C'est une information de presse et non un tarif officiel. Samsung donne la priorité aux mémoires pour l'IA, les plus rentables."
+   },
+   "topic": "ram",
+   "time": ""
+  },
+  {
+   "id": "ram-skhynix-2026-10-28",
+   "date": "2026-10-28",
+   "source": "The Asia Business Daily",
+   "lang": "en",
+   "nature": "mixte",
+   "title": "SK hynix says, \"DRAM and HBM are sold out for the next three years\"",
+   "url": "https://view.asiae.co.kr/en/article/2026102811343558497",
+   "summary": {
+    "fr": "Au 3e trimestre 2026, SK hynix a battu ses records : 104,6 billions de wons de chiffre d'affaires et 83,3 billions de bénéfice d'exploitation, soit une marge de 80 %. L'entreprise affirme que presque toute sa capacité DRAM et HBM est réservée jusqu'en 2029. Des contrats de cinq ans signés avec 14 grands clients couvrent plus de la moitié de sa production 2027-2028."
+   },
+   "analyse": {
+    "fr": "Quand la production est vendue des années à l'avance aux clouds et aux acteurs de l'IA, il reste peu de place pour le grand public. SK hynix prévoit que la HBM4 devienne son produit principal dès le 4e trimestre 2026."
+   },
+   "retenir": {
+    "fr": "Les contrats long terme rendent l'offre rigide : une hausse soudaine de la demande ne peut pas être absorbée rapidement."
+   },
+   "topic": "ram",
+   "time": ""
+  },
+  {
+   "id": "ram-micron-2026-12-01",
+   "date": "2026-12-01",
+   "source": "Dow Jones / MarketScreener",
+   "lang": "en",
+   "nature": "previsions",
+   "title": "Micron CEO Still Sees Memory Crunch Lasting Through 2028",
+   "url": "https://www.marketscreener.com/news/micron-ceo-still-sees-memory-crunch-lasting-through-2028-ce7851dfd18af527",
+   "summary": {
+    "fr": "À une conférence de la banque UBS, le PDG de Micron, Sanjay Mehrotra, a déclaré : « We have said we see 2027 and 2028 tighter than 2026 ». Pour lui, la demande reste forte et l'offre reste serrée. Micron a signé de nouveaux contrats long terme, certains jusqu'en 2031 ou au-delà."
+   },
+   "analyse": {
+    "fr": "Micron a déjà quitté le grand public : sa marque Crucial n'est plus livrée aux magasins depuis fin février 2026, pour concentrer la production sur la HBM et les serveurs. Micron indique aussi que produire la même quantité de mémoire en HBM demande environ trois fois plus de surface de plaquette qu'en DDR5."
+   },
+   "retenir": {
+    "fr": "C'est l'avis d'un fabricant qui profite de la hausse : il faut le croiser avec d'autres sources. Bank of America prévoit par exemple une baisse de 5 à 10 % des prix contractuels de la mémoire pour PC et téléphones au 1er trimestre 2027."
+   },
+   "topic": "ram",
+   "time": ""
+  },
+  {
+   "id": "ram-tf-2026-11-27",
+   "date": "2026-11-27",
+   "source": "TrendForce",
+   "lang": "en",
+   "nature": "previsions",
+   "title": "Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028",
+   "url": "https://www.trendforce.com/presscenter/news/20261127-13327.html",
+   "summary": {
+    "fr": "TrendForce présente deux scénarios. Dans le scénario de base, les hausses de prix de la DRAM classique ralentissent en 2027, les prix se stabilisent au second semestre, puis baissent dans toutes les catégories à partir du 1er trimestre 2028. Dans le scénario pessimiste, la baisse commence dès le 4e trimestre 2027."
+   },
+   "analyse": {
+    "fr": "Les raisons avancées ne sont pas toutes liées à l'IA : moins d'achats des clouds chinois, incertitudes politiques aux États-Unis, ventes d'électronique grand public sous pression, et forte croissance de la production attendue entre 2026 et 2028 grâce aux nouvelles capacités."
+   },
+   "retenir": {
+    "fr": "Le marché de la mémoire est cyclique : une pénurie est souvent suivie d'une surproduction. Ce sont des prévisions, pas des certitudes."
+   },
+   "topic": "ram",
+   "time": ""
+  },
+  {
+   "id": "ram-nbc-2026-12-07",
+   "date": "2026-12-07",
+   "source": "Notebookcheck",
+   "lang": "fr",
+   "nature": "faits",
+   "title": "La RAM DDR5 se maintient autour de 440 $ tandis que TrendForce prévoit une baisse en 2028",
+   "url": "https://www.notebookcheck.biz/La-RAM-DDR5-se-maintient-autour-de-440-tandis-que-TrendForce-prevoit-une-baisse-en-2028.1470233.0.html",
+   "summary": {
+    "fr": "D'après le suivi des prix de Tom's Hardware, les kits de 32 Go de DDR5-6000 les moins chers coûtent encore entre 430 et 440 $ aux États-Unis en décembre 2026, malgré les promotions de fin d'année. Ce type de kit était descendu à 72 $ à son prix le plus bas."
+   },
+   "analyse": {
+    "fr": "Pour les joueurs qui montent un PC, la mémoire coûte environ six fois son ancien prix plancher. En Europe, PC Games Hardware relevait le 7 décembre 2026 un kit de 32 Go de DDR5-6000 à 494,46 € au minimum."
+   },
+   "retenir": {
+    "fr": "Conseil pratique pour un PC de jeu : viser 32 Go et pas plus, et attendre si on en a déjà assez. Les fortes baisses ne sont pas attendues avant 2028 : c'est une prévision."
+   },
+   "topic": "ram",
+   "time": ""
+  }
+ ]
+}
